@@ -1,0 +1,49 @@
+{
+  "source": "idea-v12-weak",
+  "language": "nl",
+  "proposals": [
+    {
+      "id": "bg-1",
+      "field": "background",
+      "original": "We hebben betere rapportages nodig.",
+      "replacement": "Er is behoefte aan betere rapportages.",
+      "reason": "De vervanging vervangt het informele 'we' door een onpersoonlijke constructie."
+    },
+    {
+      "id": "obj-1",
+      "field": "objective",
+      "original": "Het doel is een rapportagetool te implementeren.",
+      "replacement": "Het project beoogt een rapportagetool te implementeren.",
+      "reason": "De vervanging vervangt 'het doel is' door de actievere formulering 'het project beoogt'."
+    },
+    {
+      "id": "risk-1",
+      "field": "risks",
+      "original": "1. Vertraging. 2. Budgetoverschrijding.",
+      "replacement": "1. Vertraging — mitigatie: n.t.b. 2. Budgetoverschrijding — mitigatie: n.t.b.",
+      "reason": "De vervanging geeft de risico's een gestructureerd formaat met mitigatieveld, conform de sjablooneisen."
+    }
+  ],
+  "questions": [
+    {
+      "field": "background",
+      "question": "Welke concrete problemen ondervinden medewerkers bij het huidige rapportageproces, en wat is de omvang van de impact (bijv. uren per week)?"
+    },
+    {
+      "field": "objective",
+      "question": "Wat is de meetbare succesmaatstaf voor de rapportagetool (bijv. dekkingspercentage van rapporten) en wat is de beoogde opleverdatum?"
+    },
+    {
+      "field": "risks",
+      "question": "Wat zijn de mitigatieacties en eigenaren voor elk risico, en zijn er naast vertraging en budgetoverschrijding nog aanvullende risico's voorzien?"
+    },
+    {
+      "field": "sponsor",
+      "question": "Wie is de individuele sponsor met organisatorisch mandaat voor dit project? Graag een naam en functietitel in plaats van een afdelingsnaam."
+    },
+    {
+      "field": "people_involved",
+      "question": "Wie zijn de voorgestelde projectmanager, inhoudelijk expert en content owner? Graag namen of rollen per categorie."
+    }
+  ]
+}

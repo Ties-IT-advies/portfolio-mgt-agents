@@ -107,6 +107,16 @@ def test_v12_only_ids_matches_fields_yaml():
     assert set(_V12_ONLY_IDS) == {"strategic_contribution", "departments_involved", "complexity"}
 
 
+def test_real_layout_v9_detected_as_v9():
+    answers = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    assert detect_version_mod.detect_version(answers, _V12_ONLY_IDS) == "v9"
+
+
+def test_real_layout_v12_detected_as_v12():
+    answers = extract_mod.extract(_FIXTURES / "idea-v12-real-layout.docx")
+    assert detect_version_mod.detect_version(answers, _V12_ONLY_IDS) == "v12"
+
+
 def test_cli_v9_outputs_v9(tmp_path):
     answers = extract_mod.extract(_FIXTURES / "idea-v9-sample.docx")
     answers_path = tmp_path / "v9.answers.json"

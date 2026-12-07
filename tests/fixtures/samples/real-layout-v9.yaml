@@ -1,0 +1,24 @@
+# Sample: v9 real single-column layout — nl, one deleted field row (sponsor absent).
+version: v9
+name: real-layout
+locale: nl
+layout: single_column
+project_name: "Slim Voorraadbeheer"
+header:
+  prepared_by: "K. van der Berg, Projectleider"
+  date: "2024-03-01"
+  status: "Concept"
+body:
+  background: "Handmatig voorraadbeheer via Excel leidt tot structurele over- en ondervoorraad."
+  objective: "Voorraadbrekken met meer dan 10% afschrijving terugbrengen naar nul binnen 12 maanden."
+  people_involved: "Project Manager: T. Visser. Inhoudelijk expert: W. Mols."
+  costs: "480 uur interne capaciteit; €65.000 realisatie."
+  budget: "€83.000 beschikbaar vanuit het operationeel verbeterfonds."
+  benefits: "€120.000/jaar besparing op afschrijvingen en noodleveringen."
+  timelines: "Start: april 2024. Go-live: oktober 2024."
+  risks: |-
+    1. Integratieprobleem met huidig ERP — mitigatie: technische analyse fase 1; eigenaar: T. Visser.
+    2. Lage adoptie logistiek team — mitigatie: trainingsprogramma; eigenaar: W. Mols.
+    3. Data-kwaliteitsproblemen bij migratie — mitigatie: datakwaliteitsaudit; eigenaar: T. Visser.
+deleted_fields:
+  - sponsor

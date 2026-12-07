@@ -1,0 +1,37 @@
+{
+  "source": "idea-v12-weak",
+  "language": "nl",
+  "proposals": [
+    {
+      "id": "bg-1",
+      "field": "background",
+      "original": "We hebben betere rapportages nodig.",
+      "replacement": "Medewerkers besteden wekelijks circa vier uur aan het handmatig samenstellen van rapportages, wat leidt tot fouten en vertraging in besluitvorming. Een geautomatiseerde rapportagetool vermindert handmatige handelingen en verbetert de nauwkeurigheid van stuurinformatie.",
+      "reason": "De huidige formulering beschrijft een symptoom zonder zakelijke context of kwantificering; de vervanging voegt de impactomschrijving en het kwantificeerbare probleem toe."
+    },
+    {
+      "id": "obj-1",
+      "field": "objective",
+      "original": "Het doel is een rapportagetool te implementeren.",
+      "replacement": "Het doel is een rapportagetool te implementeren waarmee 80% van de periodieke rapporten geautomatiseerd worden aangemaakt voor Q4 2024.",
+      "reason": "De huidige formulering ontbreekt een meetbare succesmaatstaf en tijdlijn; de vervanging maakt het doel SMART."
+    },
+    {
+      "id": "risk-1",
+      "field": "risks",
+      "original": "1. Vertraging. 2. Budgetoverschrijding.",
+      "replacement": "1. Leveranciersvertraging — mitigatie: contractuele deadline vastleggen; eigenaar: PM. 2. Budgetoverschrijding — mitigatie: maandelijkse budgetbewaking; eigenaar: Financiën. 3. Lage adoptie — mitigatie: trainingsprogramma voor eindgebruikers; eigenaar: PM.",
+      "reason": "De risico's missen mitigatieacties, eigenaren en een derde risico; de vervanging voldoet aan de minimumvereisten van het sjabloon."
+    }
+  ],
+  "questions": [
+    {
+      "field": "sponsor",
+      "question": "Wie is de individuele sponsor met organisatorisch mandaat voor dit project? Graag een naam en functietitel in plaats van een afdelingsnaam."
+    },
+    {
+      "field": "people_involved",
+      "question": "Wie zijn de voorgestelde projectmanager, inhoudelijk expert en content owner? Graag namen of rollen per categorie."
+    }
+  ]
+}

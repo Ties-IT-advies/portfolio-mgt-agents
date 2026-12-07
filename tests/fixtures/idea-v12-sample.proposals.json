@@ -1,0 +1,21 @@
+{
+  "source": "idea-v12-sample",
+  "language": "nl",
+  "proposals": [
+    {
+      "id": "bg-1",
+      "field": "background",
+      "original": "Een digitaal klantportaal biedt zelfbediening en vermindert het aantal handmatige handelingen met ~40%.",
+      "replacement": "Een digitaal klantportaal biedt klanten directe zelfbediening en reduceert het aantal handmatige handelingen met circa 40%.",
+      "reason": "De vervanging verduidelijkt voor wie het zelfbedieningsvoordeel geldt en vervangt de tilde-notatie door standaard Nederlands."
+    },
+    {
+      "id": "tl-1",
+      "field": "timelines",
+      "original": "Vertrouwensniveau planning: gemiddeld (afhankelijk van leveranciersbeschikbaarheid).",
+      "replacement": "Vertrouwensniveau planning: gemiddeld — afhankelijk van tijdige beschikbaarheid van de geselecteerde leverancier.",
+      "reason": "De parenthese is vervangen door een gedachtestreep voor betere leesbaarheid; toevoeging van 'tijdige' en 'geselecteerde' maakt de afhankelijkheid concreter."
+    }
+  ],
+  "questions": []
+}

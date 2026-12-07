@@ -77,6 +77,13 @@ def check_missing_field_questions(assessment: dict) -> list[str]:
                 f"rule 7: field {qid!r} has an empty or missing question"
             )
 
+    seen_counts: dict[str, int] = {}
+    for aid in actual_ids:
+        seen_counts[aid] = seen_counts.get(aid, 0) + 1
+    for aid, count in seen_counts.items():
+        if count > 1:
+            violations.append(f"rule 7: duplicate question for field {aid!r}")
+
     expected_set = set(expected_ids)
     actual_set = set(actual_ids)
 

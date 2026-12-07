@@ -128,3 +128,17 @@ def test_key_absent_fails():
     del a["missing_field_questions"]
     violations = validate(a, _v9_answers())
     assert any("rule 7" in v and "absent" in v for v in violations)
+
+
+def test_v9_duplicate_question_fails():
+    questions = [
+        {"id": "strategic_contribution", "question": "What is the strategic contribution?"},
+        {"id": "strategic_contribution", "question": "What is the strategic contribution?"},
+        {"id": "departments_involved", "question": "Which departments are involved?"},
+        {"id": "complexity", "question": "What is the complexity?"},
+    ]
+    violations = validate(_v9_assessment(missing_field_questions=questions), _v9_answers())
+    assert any(
+        "rule 7" in v and "duplicate" in v and "strategic_contribution" in v
+        for v in violations
+    )

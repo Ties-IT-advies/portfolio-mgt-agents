@@ -38,8 +38,8 @@ def _proposals(proposal_overrides=None, question_overrides=None, **top):
         "id": "bg-1",
         "field": _FIELD,
         "original": "The project addresses a known gap in reporting.",
-        "replacement": "The project addresses a critical reporting gap affecting three departments.",
-        "reason": "Adds specificity about the scope of impact.",
+        "replacement": "The project addresses a known reporting gap.",
+        "reason": "Rewrites 'gap in reporting' as the compound noun 'reporting gap' for concision.",
     }
     if proposal_overrides:
         proposal.update(proposal_overrides)

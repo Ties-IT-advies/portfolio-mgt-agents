@@ -46,3 +46,7 @@ change be accepted or rejected on its own when writing tracked changes.
 7. **Replacement differs:** `replacement` must not equal `original`.
 8. **Non-empty strings:** `original`, `replacement`, and `reason` must be non-empty; `question` must be non-empty.
 9. **Unique ids:** Proposal `id` values must be unique within the file.
+
+## Rewrite rule
+
+A replacement must only restructure, clarify, make objectives SMART, or correct the language of the original text. It must never introduce facts — no amounts, dates, numbers, benefits, or names absent from the source document. If the text requires a fact that the document does not supply, write a `questions` entry for that field instead.

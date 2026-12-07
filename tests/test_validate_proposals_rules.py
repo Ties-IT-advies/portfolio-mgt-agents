@@ -37,8 +37,8 @@ def _proposals(proposal_overrides=None, question_overrides=None, **top):
         "id": "bg-1",
         "field": _FIELD,
         "original": "The project addresses a known gap in reporting.",
-        "replacement": "The project addresses a critical reporting gap affecting three departments.",
-        "reason": "Adds specificity about the scope of impact.",
+        "replacement": "The project addresses a known reporting gap.",
+        "reason": "Rewrites 'gap in reporting' as the compound noun 'reporting gap' for concision.",
     }
     if proposal_overrides:
         proposal.update(proposal_overrides)
@@ -140,12 +140,12 @@ def test_non_overlapping_proposals_pass():
     p["proposals"] = [
         {"id": "bg-1", "field": _FIELD,
          "original": "The project addresses a known gap in reporting.",
-         "replacement": "The project addresses a critical reporting gap.",
-         "reason": "Clearer."},
+         "replacement": "The project addresses a known reporting gap.",
+         "reason": "Rewrites 'gap in reporting' as the compound noun 'reporting gap' for concision."},
         {"id": "bg-2", "field": _FIELD,
          "original": "It will close the gap by Q3.",
-         "replacement": "It will close the gap by Q3 2024.",
-         "reason": "More specific."},
+         "replacement": "The gap will be closed by Q3.",
+         "reason": "Passive construction is more consistent with formal project language."},
     ]
     assert validate(p, _answers()) == []
 
@@ -171,7 +171,7 @@ def test_duplicate_id():
          "replacement": "Better text.", "reason": "Reason."},
         {"id": "dup", "field": _FIELD2,
          "original": "Deliver a working prototype by end of Q2.",
-         "replacement": "Deliver a prototype by Q2 2024.", "reason": "Date explicit."},
+         "replacement": "Deliver a prototype by Q2.", "reason": "Date explicit."},
     ]
     violations = validate(p, _answers())
     assert any("dup" in v and "duplicat" in v for v in violations)

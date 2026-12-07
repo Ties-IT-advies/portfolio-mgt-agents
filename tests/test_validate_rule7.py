@@ -28,6 +28,29 @@ _V12_BODY_FIELDS = _V9_BODY_FIELDS + [
     "strategic_contribution", "departments_involved", "complexity",
 ]
 _V9_MISSING_FIELDS = ["strategic_contribution", "departments_involved", "complexity"]
+_CRITERIA_ORDER = [
+    "change", "departments", "strategic_contribution",
+    "complexity", "risk", "investment",
+]
+_STRATEGIC_GROUPS = ["strategic_performance", "revenue_growth", "operational_excellence"]
+
+
+def _ext_keys() -> dict:
+    """Return summary, classification and strategic_contribution for valid assessments."""
+    return {
+        "summary": "A concise summary of the submitted project idea.",
+        "classification": {
+            "level": "normal_project",
+            "criteria": [
+                {"criterion": c, "finding": f"Finding for {c}.", "fields": []}
+                for c in _CRITERIA_ORDER
+            ],
+        },
+        "strategic_contribution": [
+            {"group": g, "contribution": "not_stated", "explanation": None}
+            for g in _STRATEGIC_GROUPS
+        ],
+    }
 
 
 def _v9_answers():
@@ -56,6 +79,7 @@ def _v9_assessment(missing_field_questions=None) -> dict:
     return {
         "template_version": "v9",
         "language": "en",
+        **_ext_keys(),
         "missing_field_questions": questions,
         "fields": [_make_field_entry(fid) for fid in _V9_BODY_FIELDS],
     }
@@ -66,6 +90,7 @@ def _v12_assessment(missing_field_questions=None) -> dict:
     return {
         "template_version": "v12",
         "language": "en",
+        **_ext_keys(),
         "missing_field_questions": questions,
         "fields": [_make_field_entry(fid) for fid in _V12_BODY_FIELDS],
     }

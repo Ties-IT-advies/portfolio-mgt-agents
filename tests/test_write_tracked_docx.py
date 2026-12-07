@@ -252,9 +252,7 @@ def test_comment_count_matches_expected_weak():
     reviewed_doc = _doc_round_trip(original_doc)
     apply_all(reviewed_doc, proposals, assessment, lang)
 
-    actual = len(
-        reviewed_doc.part.comments._element.findall(f"{{{_W}}}comment")
-    )
+    actual = len(reviewed_doc.part.comments)
     assert actual == expected, (
         f"Expected {expected} comments, got {actual}. "
         f"Breakdown: proposals={n_proposals}, questions={n_questions}, "

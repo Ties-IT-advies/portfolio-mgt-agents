@@ -7,13 +7,13 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from board_advice_checks import count_words, missing_sections  # noqa: E402
-from render_board_advice import required_headings, WORD_LIMIT, _open_questions  # noqa: E402
+from render_board_advice import required_headings, WORD_LIMIT, open_questions  # noqa: E402
 from i18n import text as t  # noqa: E402
 
 
 def _expected_readiness_line(assessment: dict) -> str:
     lang = assessment["language"]
-    open_qs = _open_questions(assessment)
+    open_qs = open_questions(assessment)
     if open_qs:
         readiness = t("board_advice.readiness.not_ready", lang).format(count=len(open_qs))
     else:

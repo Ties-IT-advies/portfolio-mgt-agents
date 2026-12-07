@@ -337,6 +337,43 @@ def test_report_usage_unavailable_when_missing(capsys):
     assert "usage unavailable" in out
 
 
+def test_v9_fails_when_runner_returns_no_advice(tmp_path):
+    """Runner returning no advice text results in V9 fail (file not written)."""
+    def fake_runner(_path):
+        return _valid_pair()
+
+    results = _mod.run_eval(
+        [Path("dummy.docx")], 1, runner=fake_runner, out_dir=tmp_path
+    )
+
+    assert results[0]["v9"] is not None
+    assert results[0]["v9"]["ok"] is False
+    assert any("not found" in e for e in results[0]["v9"]["errors"])
+
+
+def test_v9_passes_when_runner_returns_valid_advice(tmp_path):
+    """Runner returning valid advice text results in V9 pass."""
+    _SCRIPTS = Path(__file__).parent.parent / "skill" / "idea-gate" / "scripts"
+    import importlib.util as _ilu
+    spec = _ilu.spec_from_file_location("render_board_advice", _SCRIPTS / "render_board_advice.py")
+    _renderer = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(_renderer)
+
+    assessment, answers = _valid_pair()
+    answers["project_name"] = "Test Project"
+    advice_text = _renderer.render(assessment, answers)
+
+    def fake_runner(_path):
+        return assessment, answers, None, advice_text
+
+    results = _mod.run_eval(
+        [Path("dummy.docx")], 1, runner=fake_runner, out_dir=tmp_path
+    )
+
+    assert results[0]["v9"] is not None
+    assert results[0]["v9"]["ok"] is True
+
+
 def test_pairs_runner_uses_model_arg(tmp_path, monkeypatch):
     """In --pairs mode, runner calls _run_claude with the --model argument."""
     import sys

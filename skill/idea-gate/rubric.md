@@ -192,3 +192,31 @@ other fields.
 
 `explanation` must be non-empty text in `language` for `contributes` and
 `no_contribution`. Use `null` only for `not_stated`.
+
+---
+
+## Rewrite rule
+
+This rule applies when writing proposals in Step 9.
+
+A replacement must only restructure, clarify, make objectives SMART, or correct the
+language of the original text. It must never introduce facts absent from the source
+document.
+
+**Permitted changes:**
+- Restructure for clarity (passive → active voice, run-on sentence → shorter)
+- Make objectives SMART using only measures already stated in the source
+- Correct grammar, spelling, punctuation, and register (informal → formal)
+- Improve sentence rhythm and word order
+
+**Never introduce:**
+- Amounts (€, EUR, k, mln, %)
+- Dates (months, years, specific periods)
+- Numbers (counts, durations, volumes, percentages)
+- Benefits or business outcomes not stated in the source
+- Names of organisations, persons, or products absent from the source
+
+If improving a field would require a fact that the document does not supply, write a
+`questions` entry for that field instead — never invent the fact. The fact check
+(`check_no_new_facts.py`) is the final arbiter; any flagged proposal is converted to a
+question automatically in Step 9.

@@ -1,0 +1,29 @@
+# Sample: v12 real single-column layout — nl, all fields present.
+version: v12
+name: real-layout
+locale: nl
+layout: single_column
+project_name: "Digitaal Klantportaal"
+header:
+  prepared_by: "J. de Vries, Projectleider"
+  date: "2024-01-15"
+  status: "Concept"
+body:
+  background: "Klanten kunnen alleen telefonisch contact opnemen, wat leidt tot hoge wachttijden."
+  objective: "Zelfbedieningsportaal live voor 500 klanten per Q3 2024."
+  sponsor: "M. Bakker, Directeur Klantbeleving"
+  people_involved: "Project Manager: S. Jansen. Inhoudelijk expert: R. Hoekstra."
+  costs: "320 uur interne capaciteit; €45.000 realisatie."
+  budget: "€57.000 beschikbaar vanuit het IT-innovatiefonds."
+  benefits: "€30.000/jaar besparing op klantenservice FTE."
+  timelines: "Start: februari 2024. Go-live: juli 2024."
+  risks: |-
+    1. Leveranciersvertraging — mitigatie: contractuele deadline; eigenaar: S. Jansen.
+    2. Lage klantadoptie — mitigatie: communicatiecampagne; eigenaar: L. Smits.
+    3. Datastoring bij migratie — mitigatie: testmigratieronde; eigenaar: R. Hoekstra.
+  departments_involved: "IT, Klantenservice, Marketing."
+  complexity: "Gemiddeld. Technisch: standaard SaaS-integratie."
+strategic_picks:
+  - objective: operational_excellence
+    index: 3
+    explanation: ""

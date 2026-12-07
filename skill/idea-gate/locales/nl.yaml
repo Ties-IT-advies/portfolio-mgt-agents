@@ -103,6 +103,17 @@ classification:
 
 board_advice:
   title: "Advies aan de Portfolio Board"
+  readiness:
+    ready: "Gereed voor besluitvorming"
+    not_ready: "Niet gereed voor besluitvorming: {count} open vraag/vragen"
+  section:
+    summary: "Samenvatting"
+    classification: "Classificatie"
+    strategic_contribution: "Strategische bijdrage"
+    points_of_attention: "Aandachtspunten"
+  classification:
+    level: "Aanbeveling"
+  none: "Geen"
 
 months:
   - januari

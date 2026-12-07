@@ -281,6 +281,28 @@ Human authority is preserved for the go/no-go decision. The agent provides struc
 
 ---
 
+## Entry 11
+
+**Decision ID:** DEC-011
+**Topic:** Board Advice Format — Markdown File, Always Produced, With Readiness Line
+**Status:** Approved (2026-11-27)
+
+**Decision Made:**
+The Board advice is a Markdown file (`.board-advice.md`), placed next to the input assessment JSON, always produced as part of the idea-gate skill run. The advice contains a readiness line that marks incomplete assessments explicitly.
+
+**Options Considered:**
+- Markdown only — CHOSEN
+- Markdown now, .docx version deferred to OKR 2 — acknowledged as roadmap item
+- No separate advice document; include advice inline in the assessment table — Denied (the Board member use case requires a standalone, condensed view of at most one page)
+
+**Rationale:**
+- **Format.** Markdown is the native format for agent-generated output, consistent with DEC-004. A `.docx` version may follow with Word work in OKR 2.
+- **Always produced.** Advice is generated for every valid assessment, including incomplete ones. The readiness line distinguishes ready from not-ready submissions, allowing the Portfolio Manager to decide whether to proceed or return the idea to the submitter.
+- **Readiness line.** "Ready for decision" when no open questions remain; "Not ready for decision: N open question(s)" otherwise. Open questions include `insufficient` field questions and `missing_field_questions` entries (fields absent from the submitted template version).
+- **400-word limit.** At most one page for a Board member. The script enforces this deterministically and exits non-zero when exceeded, triggering up to 2 retries with a shortened summary and tighter classification findings.
+
+---
+
 ## Open Items Carried Forward
 
 These are not yet decided and should be resolved before or during early development:

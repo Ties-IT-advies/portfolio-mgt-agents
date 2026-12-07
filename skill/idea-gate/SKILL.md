@@ -219,3 +219,20 @@ If `missing_field_questions` is non-empty, add a section below the ratings table
 
 - **Field**: run `python skill/idea-gate/scripts/i18n.py fields.<id>.label <language>`.
 - **Question**: the question from `missing_field_questions`.
+
+---
+
+## Step 8 — Render Board advice
+
+Run the board advice renderer:
+
+```bash
+python skill/idea-gate/scripts/render_board_advice.py <dir>/<stem>.assessment.json <dir>/<stem>.answers.json --out <dir>/<stem>.board-advice.md
+```
+
+If the renderer exits 1 (advice exceeds 400 words), shorten `summary` (staying within
+80 words) and trim `finding` values in `classification.criteria` to remove filler, then
+re-validate (Step 6) and re-render. At most 2 retries.
+
+If the advice still exceeds 400 words after 2 retries, stop and report the word count
+to the user. Do not write a partial result.

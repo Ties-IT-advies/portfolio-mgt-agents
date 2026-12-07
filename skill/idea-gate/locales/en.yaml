@@ -101,6 +101,17 @@ classification:
 
 board_advice:
   title: "Advice to the Portfolio Board"
+  readiness:
+    ready: "Ready for decision"
+    not_ready: "Not ready for decision: {count} open question(s)"
+  section:
+    summary: "Summary"
+    classification: "Classification"
+    strategic_contribution: "Strategic Contribution"
+    points_of_attention: "Points of Attention"
+  classification:
+    level: "Recommendation"
+  none: "None"
 
 months:
   - January

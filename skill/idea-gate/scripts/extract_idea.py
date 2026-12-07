@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
@@ -17,11 +18,14 @@ _TITLE_PATTERNS = [
     re.compile(r"(?i)^project\s+idea\s*:\s*(.*)$"),
 ]
 
-
-def _normalize_label(text: str) -> str:
-    text = text.strip().lower()
-    text = re.sub(r"\s+", " ", text)
-    return text.rstrip(":")
+sys.path.insert(0, str(_SCRIPTS_DIR))
+from layout_readers import (  # noqa: E402
+    extract_header_paragraph,
+    extract_single_column_table,
+    extract_two_column_table,
+    is_single_column,
+    normalize_label,
+)
 
 
 def _load_locale(lang: str) -> dict:
@@ -40,7 +44,7 @@ def _build_label_map(registry: list[dict]) -> dict[str, str]:
             if fid in locale_fields:
                 label = locale_fields[fid].get("label")
                 if label:
-                    label_map[_normalize_label(label)] = fid
+                    label_map[normalize_label(label)] = fid
     return label_map
 
 
@@ -56,10 +60,6 @@ def _build_guidance_set(registry: list[dict]) -> dict[str, set[str]]:
                 if guidance:
                     guidance_set.setdefault(fid, set()).add(guidance.strip())
     return guidance_set
-
-
-def _cell_text(cell) -> str:
-    return "\n".join(p.text for p in cell.paragraphs).strip()
 
 
 def _extract_project_name(doc: Document) -> str:
@@ -80,21 +80,16 @@ def _process_tables(
     unmatched: list[str] = []
 
     for table in doc.tables:
-        for row in table.rows:
-            if len(row.cells) < 2:
-                continue
-            raw_label = row.cells[0].text.strip()
-            raw_answer = _cell_text(row.cells[1])
-            norm = _normalize_label(raw_label)
-            field_id = label_map.get(norm)
-
-            if field_id is None:
-                if raw_label:
-                    unmatched.append(raw_label)
-                continue
-
-            guidances = guidance_set.get(field_id, set())
-            fields[field_id] = "" if raw_answer in guidances else raw_answer
+        if is_single_column(table):
+            tfields, tunmatched = extract_single_column_table(
+                table, label_map, guidance_set
+            )
+        else:
+            tfields, tunmatched = extract_two_column_table(
+                table, label_map, guidance_set
+            )
+        fields.update(tfields)
+        unmatched.extend(tunmatched)
 
     return fields, unmatched
 
@@ -113,7 +108,13 @@ def extract(path) -> dict:
 
     doc = Document(str(path))
     project_name = _extract_project_name(doc)
+
     fields, unmatched = _process_tables(doc, label_map, guidance_set)
+
+    para_header = extract_header_paragraph(doc, label_map)
+    for fid, value in para_header.items():
+        if fid not in fields:
+            fields[fid] = value
 
     all_ids = [f["id"] for f in registry]
     missing_fields = [fid for fid in all_ids if fid not in fields]

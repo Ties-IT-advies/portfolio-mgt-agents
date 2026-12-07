@@ -1,0 +1,83 @@
+{
+  "template_version": "v9",
+  "language": "nl",
+  "fields": [
+    {
+      "id": "background",
+      "rating": "sufficient",
+      "quote": "Handmatig voorraadbeheer via Excel leidt tot structurele over- en ondervoorraad.",
+      "reason": "De achtergrond beschrijft het probleem concreet en legt de operationele impact uit.",
+      "question": null
+    },
+    {
+      "id": "objective",
+      "rating": "sufficient",
+      "quote": "Voorraadbrekken met meer dan 10% afschrijving terugbrengen naar nul binnen 12 maanden.",
+      "reason": "Het doel is meetbaar en tijdgebonden.",
+      "question": null
+    },
+    {
+      "id": "sponsor",
+      "rating": "insufficient",
+      "quote": null,
+      "reason": "Het sponsorveld is leeg. Er is geen individuele sponsor vermeld.",
+      "question": "Wie is de individuele sponsor met organisatorisch mandaat voor dit project? Graag een naam en functietitel."
+    },
+    {
+      "id": "people_involved",
+      "rating": "sufficient",
+      "quote": "Project Manager: T. Visser. Inhoudelijk expert: W. Mols.",
+      "reason": "Rollen en namen zijn vermeld.",
+      "question": null
+    },
+    {
+      "id": "costs",
+      "rating": "sufficient",
+      "quote": "480 uur interne capaciteit; €65.000 realisatie.",
+      "reason": "Interne capaciteit en externe kosten zijn gekwantificeerd.",
+      "question": null
+    },
+    {
+      "id": "budget",
+      "rating": "sufficient",
+      "quote": "€83.000 beschikbaar vanuit het operationeel verbeterfonds.",
+      "reason": "Budget is gekwantificeerd met een benoemde bron.",
+      "question": null
+    },
+    {
+      "id": "benefits",
+      "rating": "sufficient",
+      "quote": "€120.000/jaar besparing op afschrijvingen en noodleveringen.",
+      "reason": "De financiële baten zijn gekwantificeerd.",
+      "question": null
+    },
+    {
+      "id": "timelines",
+      "rating": "sufficient",
+      "quote": "Start: april 2024. Go-live: oktober 2024.",
+      "reason": "De planning bevat een startdatum en go-live datum.",
+      "question": null
+    },
+    {
+      "id": "risks",
+      "rating": "sufficient",
+      "quote": "1. Integratieprobleem met huidig ERP — mitigatie: technische analyse fase 1",
+      "reason": "Risico's zijn beschreven met mitigatieacties en eigenaren.",
+      "question": null
+    }
+  ],
+  "missing_field_questions": [
+    {
+      "id": "strategic_contribution",
+      "question": "Welke strategische pijler(s) ondersteunt dit project? Kruis de relevante pijler(s) aan en licht de relatie toe."
+    },
+    {
+      "id": "departments_involved",
+      "question": "Welke afdelingen zijn betrokken bij of worden beïnvloed door dit project?"
+    },
+    {
+      "id": "complexity",
+      "question": "Hoe complex is dit project? Beschrijf de technische complexiteit, organisatorische complexiteit en eventuele afhankelijkheden."
+    }
+  ]
+}

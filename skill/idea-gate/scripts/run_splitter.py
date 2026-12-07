@@ -44,9 +44,9 @@ def _build_offsets(p_el):
 def replace_span(para, original, del_el, ins_el):
     """Replace first occurrence of *original* in *para* with del_el + ins_el.
 
-    Inserts del_el (pre-populated with original text) and ins_el where the
-    matched runs were, then discards the original runs. Returns True on
-    success, False when *original* is not found.
+    Moves the matched runs into del_el (renaming w:t -> w:delText, keeping
+    each run's rPr). Updates ins_el's run rPr from the first matched run.
+    Returns True on success, False when *original* is not found.
     """
     p_el = para._p
 
@@ -82,6 +82,25 @@ def replace_span(para, original, del_el, ins_el):
 
     matched[0].addprevious(del_el)
     del_el.addnext(ins_el)
+
+    # Move matched runs into del_el, renaming w:t -> w:delText; track first rPr
+    first_rpr = None
     for r in matched:
-        p_el.remove(r)  # del_el is pre-populated; discard the original runs
+        for t_el in r.findall(_W_ + "t"):
+            t_el.tag = _W_ + "delText"
+        if first_rpr is None:
+            rpr = r.find(_W_ + "rPr")
+            if rpr is not None:
+                first_rpr = copy.deepcopy(rpr)
+        del_el.append(r)  # lxml removes r from p_el automatically
+
+    # Update ins_el's run rPr to match the first matched run
+    ins_r = ins_el.find(_W_ + "r")
+    if ins_r is not None:
+        existing_rpr = ins_r.find(_W_ + "rPr")
+        if existing_rpr is not None:
+            ins_r.remove(existing_rpr)
+        if first_rpr is not None:
+            ins_r.insert(0, copy.deepcopy(first_rpr))
+
     return True

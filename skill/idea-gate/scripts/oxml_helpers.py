@@ -13,17 +13,12 @@ def _qn(tag):
     return _W_ + tag
 
 
-def make_del(change_id, text, rpr_el=None, author="Idea Gate"):
+def make_del(change_id, author="Idea Gate"):
+    """Create a w:del shell; run content is populated by replace_span."""
     el = etree.Element(_qn("del"))
     el.set(_qn("id"), str(change_id))
     el.set(_qn("author"), author)
     el.set(_qn("date"), CHANGE_DATE)
-    r = etree.SubElement(el, _qn("r"))
-    if rpr_el is not None:
-        r.append(copy.deepcopy(rpr_el))
-    t = etree.SubElement(r, _qn("delText"))
-    t.set(_XML_ + "space", "preserve")
-    t.text = text
     return el
 
 

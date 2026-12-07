@@ -25,6 +25,11 @@ _SECTION_KEYS = [
 ]
 
 
+def required_headings(lang: str) -> list:
+    """Resolve _SECTION_KEYS to their rendered heading strings for the given locale."""
+    return [f"## {t(key, lang)}" for key in _SECTION_KEYS]
+
+
 def _open_questions(assessment: dict) -> list:
     questions = []
     for field in assessment.get("fields", []):
@@ -86,13 +91,14 @@ def render(assessment: dict, answers: dict) -> str:
     lines.append(f"## {t('board_advice.section.points_of_attention', lang)}")
     lines.append("")
     poa_items = [
-        f["reason"]
+        (f["id"], f["reason"])
         for f in assessment.get("fields", [])
         if f.get("rating") == "point_of_attention"
     ]
     if poa_items:
-        for item in poa_items:
-            lines.append(f"- {item}")
+        for fid, reason in poa_items:
+            label = t(f"fields.{fid}.label", lang)
+            lines.append(f"- **{label}:** {reason}")
     else:
         lines.append(t("board_advice.none", lang))
 
@@ -115,6 +121,15 @@ def main() -> None:
     answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
 
     advice = render(assessment, answers)
+    lang = assessment["language"]
+    missing = missing_sections(advice, required_headings(lang))
+    if missing:
+        print(
+            "Board advice is missing required sections: " + ", ".join(missing),
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     word_count = count_words(advice)
     if word_count > WORD_LIMIT:
         print(

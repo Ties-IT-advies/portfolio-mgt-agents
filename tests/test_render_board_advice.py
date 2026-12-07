@@ -163,3 +163,36 @@ def test_overlength_exits_1_no_file():
 
         assert result.returncode == 1
         assert not outfile.exists()
+
+
+def test_point_of_attention_includes_field_label_en():
+    ratings = {fid: "sufficient" for fid in _V12_BODY_FIELDS}
+    ratings["background"] = "point_of_attention"
+    advice = render(_assessment(field_ratings=ratings), _answers())
+    assert "**Background:**" in advice
+    assert "The field background is well addressed." in advice
+
+
+def test_point_of_attention_includes_field_label_nl():
+    ratings = {fid: "sufficient" for fid in _V12_BODY_FIELDS}
+    ratings["background"] = "point_of_attention"
+    advice = render(_assessment(lang="nl", field_ratings=ratings), _answers())
+    assert "**Achtergrond:**" in advice
+    assert "The field background is well addressed." in advice
+
+
+def test_all_required_sections_present_in_rendered_advice():
+    from board_advice_checks import missing_sections as _missing_sections
+    advice = render(_assessment(), _answers())
+    headings = renderer.required_headings("en")
+    assert _missing_sections(advice, headings) == []
+
+
+def test_missing_sections_detects_removed_heading():
+    from board_advice_checks import missing_sections as _missing_sections
+    advice = render(_assessment(), _answers())
+    headings = renderer.required_headings("en")
+    mangled = advice.replace("## Summary", "## Removed")
+    missing = _missing_sections(mangled, headings)
+    assert "## Summary" in missing
+    assert len(missing) == 1

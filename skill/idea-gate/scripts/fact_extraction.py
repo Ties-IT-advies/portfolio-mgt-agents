@@ -13,7 +13,7 @@ _LOCALES_DIR = Path(__file__).parent.parent / "locales"
 _AMOUNT_RE = re.compile(r'(?:€|EUR)\s*([\d.,]+)\s*(k|mln|m(?!\w))?', re.IGNORECASE)
 _PERCENT_RE = re.compile(r'([\d.,]+)\s*%')
 _RAW_NUM_RE = re.compile(r'\b[\d.,]+\b')
-_NAME_RE = re.compile(r'\b[A-Z][a-zA-Z]+\b')
+_NAME_RE = re.compile(r'\b[^\W\d_]{2,}\b')
 _MULTIPLIERS = {"k": Decimal(1000), "mln": Decimal(1_000_000), "m": Decimal(1_000_000)}
 
 
@@ -41,7 +41,8 @@ def _locale_vocab(lang: str) -> frozenset[str]:
     return frozenset(
         word
         for s in _all_strings(_load_locale(lang))
-        for word in re.findall(r'\b[A-Z][a-zA-Z]+\b', s)
+        for word in re.findall(r'\b[^\W\d_]{2,}\b', s)
+        if word[0].isupper()
     )
 
 
@@ -145,7 +146,8 @@ def _new_names(replacement: str, source_text: str, lang: str) -> list[str]:
     return [
         m.group(0)
         for m in _NAME_RE.finditer(replacement)
-        if not _is_sentence_initial(replacement, m.start())
+        if m.group(0)[0].isupper()
+        and not _is_sentence_initial(replacement, m.start())
         and m.group(0).lower() not in source_lower
         and m.group(0) not in vocab
     ]

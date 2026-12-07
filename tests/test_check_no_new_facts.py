@@ -135,3 +135,27 @@ def test_sentence_initial_en_passes():
 
 def test_sentence_initial_nl_passes():
     assert check_facts("Het project start binnenkort. Budget is bevestigd.", SOURCE_NL, "nl") == []
+
+
+# --- Unicode names ---
+
+def test_invented_name_unicode_en_flagged():
+    flags = check_facts("The report was written by Müller.", SOURCE_EN, "en")
+    assert any("name" in f for f in flags), flags
+
+
+def test_invented_name_unicode_nl_flagged():
+    flags = check_facts("Het rapport is geschreven door Özdemir.", SOURCE_NL, "nl")
+    assert any("name" in f for f in flags), flags
+
+
+def test_source_name_unicode_en_passes():
+    source = SOURCE_EN + " Reviewed by Müller."
+    flags = check_facts("The review is by Müller.", source, "en")
+    assert not any("name" in f for f in flags)
+
+
+def test_source_name_unicode_nl_passes():
+    source = SOURCE_NL + " Beoordeeld door Müller."
+    flags = check_facts("De beoordeling is van Müller.", source, "nl")
+    assert not any("name" in f for f in flags)

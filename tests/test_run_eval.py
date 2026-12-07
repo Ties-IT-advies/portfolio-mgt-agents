@@ -28,11 +28,31 @@ def _load_run_eval():
 _mod = _load_run_eval()
 
 
+_CRITERIA_ORDER = [
+    "change", "departments", "strategic_contribution",
+    "complexity", "risk", "investment",
+]
+_STRATEGIC_GROUPS = ["strategic_performance", "revenue_growth", "operational_excellence"]
+
+
 def _valid_pair():
     answers = {"fields": {fid: f"Answer for {fid}." for fid in _V12_FIELDS}}
     assessment = {
         "template_version": "v12",
         "language": "en",
+        "summary": "A concise summary of the submitted project idea.",
+        "classification": {
+            "level": "normal_project",
+            "criteria": [
+                {"criterion": c, "finding": f"Finding for {c}.", "fields": []}
+                for c in _CRITERIA_ORDER
+            ],
+        },
+        "strategic_contribution": [
+            {"group": g, "contribution": "not_stated", "explanation": None}
+            for g in _STRATEGIC_GROUPS
+        ],
+        "missing_field_questions": [],
         "fields": [
             {
                 "id": fid,

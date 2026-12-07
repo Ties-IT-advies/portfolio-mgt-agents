@@ -1,11 +1,15 @@
 """Tests for the assessment validator."""
 import importlib.util
+import sys
 from pathlib import Path
 
 _SCRIPTS = Path(__file__).parent.parent / "skill" / "idea-gate" / "scripts"
 
 
 def _load_validator():
+    scripts_str = str(_SCRIPTS)
+    if scripts_str not in sys.path:
+        sys.path.insert(0, scripts_str)
     spec = importlib.util.spec_from_file_location(
         "validate_assessment", _SCRIPTS / "validate_assessment.py"
     )
@@ -20,6 +24,11 @@ _V12_BODY_FIELDS = [
     "background", "objective", "sponsor", "people_involved",
     "costs", "budget", "benefits", "timelines", "risks",
     "strategic_contribution", "departments_involved", "complexity",
+]
+_STRATEGIC_GROUPS = ["strategic_performance", "revenue_growth", "operational_excellence"]
+_CRITERIA_ORDER = [
+    "change", "departments", "strategic_contribution",
+    "complexity", "risk", "investment",
 ]
 
 
@@ -44,6 +53,19 @@ def _assessment(field_overrides=None, **top):
     base = {
         "template_version": "v12",
         "language": "en",
+        "summary": "A short summary of the project idea.",
+        "classification": {
+            "level": "normal_project",
+            "criteria": [
+                {"criterion": c, "finding": f"Finding for {c}.", "fields": []}
+                for c in _CRITERIA_ORDER
+            ],
+        },
+        "strategic_contribution": [
+            {"group": g, "contribution": "not_stated", "explanation": None}
+            for g in _STRATEGIC_GROUPS
+        ],
+        "missing_field_questions": [],
         "fields": field_overrides if field_overrides is not None else fields,
     }
     base.update(top)

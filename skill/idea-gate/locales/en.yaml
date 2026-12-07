@@ -87,9 +87,34 @@ classification:
   not_a_project: "Not a project"
   normal_project: "Normal project"
   portfolio_project: "Portfolio project"
+  criteria:
+    change: "Change"
+    departments: "Departments"
+    strategic_contribution: "Strategic contribution"
+    complexity: "Complexity"
+    risk: "Risk"
+    investment: "Investment"
+  contribution:
+    contributes: "Contributes"
+    no_contribution: "No contribution"
+    not_stated: "Not stated"
 
 board_advice:
   title: "Advice to the Portfolio Board"
+
+months:
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
 
 tracked_changes:
   author: "Idea Gate"

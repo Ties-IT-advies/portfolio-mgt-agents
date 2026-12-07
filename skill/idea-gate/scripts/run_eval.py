@@ -29,8 +29,8 @@ _validate = _load_module("validate_assessment", "validate_assessment.py").valida
 _eval_helpers = _load_module("eval_helpers", "eval_helpers.py")
 _eval_expectations = _load_module("eval_expectations", "eval_expectations.py")
 _cli_utils = _load_module("cli_utils", "cli_utils.py")
-_eval_v4 = _load_module("eval_v4", "eval_v4.py")
 _eval_runner = _load_module("eval_runner", "eval_runner.py")
+_eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
 
 
 def _run_claude(fixture_path: Path, model: str) -> tuple:
@@ -125,39 +125,7 @@ def run_eval(
 
 
 def _report(results: list[dict]) -> int:
-    """Print per-run result lines and V1/V7/V4 summaries; return exit code."""
-    passed = 0
-    for r in results:
-        if r.get("error"):
-            line = f"ERROR: {r['error']}"
-        elif r["passed"]:
-            line = "PASS"
-            passed += 1
-        else:
-            n = len(r["violations"])
-            line = f"FAIL {n} violation{'s' if n != 1 else ''}"
-        print(f"{r['fixture']} (run {r['run']}): {line}")
-        if not r.get("error"):
-            print(f"  {_eval_runner.format_usage(r.get('usage')) or 'usage unavailable'}")
-        if r.get("expectations") is not None:
-            print(_eval_expectations.format_run_v7(r["expectations"]))
-    print(f"\nV1: {passed}/{len(results)} runs valid")
-    v7_line, v7_ok = _eval_expectations.summarize(results)
-    if v7_line:
-        print(v7_line)
-    comparisons = _eval_v4.check_v4(results)
-    if comparisons is not None:
-        for c in comparisons:
-            diff_text = _eval_v4.format_v4(c)
-            if diff_text:
-                print(f"{c['fixture']} V4 differences:")
-                print(diff_text)
-        v4_line, v4_ok = _eval_v4.summarize_v4(comparisons)
-        print(v4_line)
-    else:
-        v4_ok = True
-    print(f"\nUsage: {_eval_runner.format_usage(_eval_runner.total_usage([r.get('usage') for r in results])) or 'unavailable'}")
-    return 0 if passed == len(results) and v7_ok and v4_ok else 1
+    return _eval_reporter.report(results)
 
 
 def main() -> int:

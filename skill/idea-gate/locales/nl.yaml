@@ -62,7 +62,7 @@ fields:
         items:
           - "Vergroot de totale omzet en winstgevendheid."
           - "Breid inkomstenstromen en klant-/marktbereik uit."
-          - "Creëer betekenisvolle waarde en maatschappelijke impact."
+          - "Creëeer betekenisvolle waarde en maatschappelijke impact."
           - "Vergroot het klantenbestand en de marktpositie."
       operational_excellence:
         label: "Operationele Excellentie"
@@ -70,7 +70,7 @@ fields:
           - "Voldoe aan wet- en regelgeving en licentie om te mogen opereren."
           - "Bereik toonaangevende operationele prestaties en kwaliteit."
           - "Zorg voor duurzame en efficiënte bedrijfsvoering."
-          - "Creëer een positieve stakeholderervaring met hoge tevredenheidsscores."
+          - "Creëeer een positieve stakeholderervaring met hoge tevredenheidsscores."
 
   departments_involved:
     label: "Betrokken afdelingen"
@@ -89,9 +89,34 @@ classification:
   not_a_project: "Geen project"
   normal_project: "Normaal project"
   portfolio_project: "Portfolioproject"
+  criteria:
+    change: "Verandering"
+    departments: "Afdelingen"
+    strategic_contribution: "Strategische bijdrage"
+    complexity: "Complexiteit"
+    risk: "Risico"
+    investment: "Investering"
+  contribution:
+    contributes: "Draagt bij"
+    no_contribution: "Geen bijdrage"
+    not_stated: "Niet opgegeven"
 
 board_advice:
   title: "Advies aan de Portfolio Board"
+
+months:
+  - januari
+  - februari
+  - maart
+  - april
+  - mei
+  - juni
+  - juli
+  - augustus
+  - september
+  - oktober
+  - november
+  - december
 
 tracked_changes:
   author: "Idea Gate"

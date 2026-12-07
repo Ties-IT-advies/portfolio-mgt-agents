@@ -98,6 +98,13 @@ For each body field, following `skill/idea-gate/rubric.md`:
 Store the rating as a locale key — `sufficient`, `point_of_attention`, or
 `insufficient` — never as the display string.
 
+If `template_version` is not the newest version, also build `missing_field_questions`:
+load `fields.yaml` and collect all body fields present in the newest version but
+absent from `template_version`, in registry order. For each such field, write one
+question in `language`, grounded in that field's `guidance`, asking the submitter
+to provide exactly that information. These questions will be surfaced to the
+submitter; make them concrete and actionable.
+
 ---
 
 ## Step 5 — Write assessment JSON
@@ -108,6 +115,27 @@ Write the assessment to `<dir>/<stem>.assessment.json`:
 {
   "template_version": "<v9 or v12>",
   "language": "<en or nl>",
+  "summary": "<at most 80 words in language; restates submitter content only>",
+  "classification": {
+    "level": "<not_a_project | normal_project | portfolio_project>",
+    "criteria": [
+      {
+        "criterion": "<change | departments | strategic_contribution | complexity | risk | investment>",
+        "finding": "<evidence in language>",
+        "fields": ["<field_id>", ...]
+      }
+    ]
+  },
+  "strategic_contribution": [
+    {
+      "group": "<strategic_performance | revenue_growth | operational_excellence>",
+      "contribution": "<contributes | no_contribution | not_stated>",
+      "explanation": "<text in language, or null for not_stated>"
+    }
+  ],
+  "missing_field_questions": [
+    {"id": "<field_id>", "question": "<question in document language>"}
+  ],
   "fields": [
     {
       "id": "<field_id>",
@@ -120,12 +148,25 @@ Write the assessment to `<dir>/<stem>.assessment.json`:
 }
 ```
 
+For the newest template version (`v12`), `missing_field_questions` is `[]`.
+
 Fields must appear in registry order (the order they appear in `fields.yaml`
 for the detected version).
 
-<!-- KR 1.6 — Classification: not yet implemented -->
-> **[KR 1.6 — pending]** Classification (not a project / normal project /
-> portfolio project) is pending KR 1.6.
+**Writing `summary`:** At most 80 words in `language`. Restate what the
+submitter wrote — do not add facts. The no-invented-facts rule applies.
+
+**Writing `classification`:** Follow the Classification section in
+`skill/idea-gate/rubric.md`. For the `investment` criterion, call
+`local_config.investment_threshold_eur()` to retrieve the configured
+threshold. If a threshold is set, state whether the submitted cost estimate
+is above or below it. If none is configured, state so explicitly in the
+`finding`.
+
+**Writing `strategic_contribution`:** Follow the Strategic contribution
+section in `skill/idea-gate/rubric.md`. Groups must appear in
+`strategic_contribution.objectives` order from `locales/en.yaml`. On v9,
+every group is `not_stated` with `explanation: null`.
 
 ---
 
@@ -155,3 +196,26 @@ Present a Markdown table — one row per rated field.
 
 All user-visible labels and rating names must go through the locale loader.
 No display strings hard-coded here.
+
+Below the ratings table, show the classification recommendation and strategic contribution:
+
+**Classification:** `<level display label>` — followed by one sentence summarising the strongest evidence.
+
+**Strategic contribution:**
+
+| Group | Contribution | Explanation |
+|-------|-------------|-------------|
+
+- **Group**: run `python skill/idea-gate/scripts/i18n.py fields.strategic_contribution.objectives.<group>.label <language>`.
+- **Contribution**: run `python skill/idea-gate/scripts/i18n.py classification.contribution.<contribution> <language>`.
+- **Explanation**: the explanation from the assessment, or `—` when null.
+
+If `missing_field_questions` is non-empty, add a section below the ratings table:
+
+**Questions for the submitter** (fields not present in this template version):
+
+| Field | Question |
+|-------|----------|
+
+- **Field**: run `python skill/idea-gate/scripts/i18n.py fields.<id>.label <language>`.
+- **Question**: the question from `missing_field_questions`.

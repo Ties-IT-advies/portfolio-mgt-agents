@@ -44,8 +44,8 @@ def _make_assessment(overrides: dict | None = None) -> dict:
 
 def test_full_match_passes():
     """All expected ratings match → both metrics 100%."""
-    expectations = {"budget": "sufficient", "costs": "sufficient"}
-    result = _mod.check_run(_make_assessment(), expectations)
+    exp = {"fields": {"budget": "sufficient", "costs": "sufficient"}}
+    result = _mod.check_run(_make_assessment(), exp)
     assert result["ratings_matched"] == 2
     assert result["ratings_total"] == 2
     assert result["questions_ok"] == 0
@@ -55,8 +55,8 @@ def test_full_match_passes():
 
 def test_wrong_rating_fails():
     """One wrong rating → ratings_matched < ratings_total."""
-    expectations = {"budget": "insufficient", "costs": "sufficient"}
-    result = _mod.check_run(_make_assessment(), expectations)
+    exp = {"fields": {"budget": "insufficient", "costs": "sufficient"}}
+    result = _mod.check_run(_make_assessment(), exp)
     assert result["ratings_matched"] == 1
     assert result["ratings_total"] == 2
     assert any("budget" in m for m in result["mismatches"])
@@ -64,9 +64,9 @@ def test_wrong_rating_fails():
 
 def test_missing_question_fails():
     """Insufficient field with no question → questions_ok < questions_total."""
-    expectations = {"budget": "insufficient"}
+    exp = {"fields": {"budget": "insufficient"}}
     overrides = {"budget": {"rating": "insufficient", "quote": None, "question": None}}
-    result = _mod.check_run(_make_assessment(overrides), expectations)
+    result = _mod.check_run(_make_assessment(overrides), exp)
     assert result["ratings_matched"] == 1
     assert result["questions_total"] == 1
     assert result["questions_ok"] == 0
@@ -80,7 +80,7 @@ def test_no_expectations_file_means_no_v7_check():
 
 
 def test_load_expectations_reads_yaml(tmp_path, monkeypatch):
-    """When an expectations file exists, load_expectations returns its fields."""
+    """When an expectations file exists, load_expectations returns a full dict."""
     exp_dir = tmp_path / "expectations"
     exp_dir.mkdir()
     (exp_dir / "my-fixture.yaml").write_text(
@@ -88,16 +88,19 @@ def test_load_expectations_reads_yaml(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(_mod, "_EXPECTATIONS_DIR", exp_dir)
     result = _mod.load_expectations(Path("my-fixture.docx"))
-    assert result == {"budget": "insufficient", "costs": "sufficient"}
+    assert result == {
+        "template_version": None,
+        "fields": {"budget": "insufficient", "costs": "sufficient"},
+    }
 
 
 def test_question_present_passes():
     """Insufficient field with non-empty question → questions_ok == questions_total."""
-    expectations = {"budget": "insufficient"}
+    exp = {"fields": {"budget": "insufficient"}}
     overrides = {
         "budget": {"rating": "insufficient", "quote": None, "question": "What is the budget?"}
     }
-    result = _mod.check_run(_make_assessment(overrides), expectations)
+    result = _mod.check_run(_make_assessment(overrides), exp)
     assert result["ratings_matched"] == 1
     assert result["questions_ok"] == 1
     assert result["questions_total"] == 1

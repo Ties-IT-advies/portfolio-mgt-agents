@@ -101,3 +101,17 @@ classification:
 
 board_advice:
   title: "Advice to the Portfolio Board"
+
+months:
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December

@@ -1,5 +1,4 @@
 """Tests for write_tracked_docx: reject_all / accept_all / tracked-change markup."""
-import copy
 import json
 import sys
 from io import BytesIO
@@ -16,7 +15,7 @@ sys.path.insert(0, str(SCRIPTS))
 from tracked_changes import accept_all, reject_all
 from write_tracked_docx import apply_all
 
-_W_ = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
 
 # ---------------------------------------------------------------------------
@@ -147,10 +146,8 @@ def test_fixture_sample_reject_all_restores_original():
 def test_output_has_del_ins_markup():
     _, reviewed_doc = _run_writer_on_fixture("idea-v12-weak")
     body = reviewed_doc.element.body
-    del_els = body.findall(".//." + _W_ + "del".replace(_W_, ""))
-    ins_els = body.findall(".//." + _W_ + "ins".replace(_W_, ""))
-    del_els = body.findall(".//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}del")
-    ins_els = body.findall(".//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ins")
+    del_els = body.findall(f".//{{{_W}}}del")
+    ins_els = body.findall(f".//{{{_W}}}ins")
     assert del_els, "No w:del elements found in reviewed document."
     assert ins_els, "No w:ins elements found in reviewed document."
 

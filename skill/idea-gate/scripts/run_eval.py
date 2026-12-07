@@ -31,6 +31,8 @@ _eval_expectations = _load_module("eval_expectations", "eval_expectations.py")
 _cli_utils = _load_module("cli_utils", "cli_utils.py")
 _eval_runner = _load_module("eval_runner", "eval_runner.py")
 _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
+_render_board_advice = _load_module("render_board_advice", "render_board_advice.py")
+_eval_v9 = _load_module("eval_v9", "eval_v9.py")
 
 
 def _run_claude(fixture_path: Path, model: str) -> tuple:
@@ -81,6 +83,7 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         "passed": False,
         "violations": [],
         "expectations": None,
+        "v9": None,
     }
     try:
         assessment, answers, *rest = runner(fixture_path)
@@ -99,6 +102,14 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         (out_dir / f"{tag}.answers.json").write_text(
             json.dumps(answers, indent=2, ensure_ascii=False), encoding="utf-8"
         )
+        advice_path = out_dir / f"{tag}.board-advice.md"
+        try:
+            advice_text = _render_board_advice.render(assessment, answers)
+            advice_path.write_text(advice_text, encoding="utf-8")
+        except Exception as exc:
+            result["v9"] = {"ok": False, "errors": [f"render failed: {exc}"], "word_count": None}
+        else:
+            result["v9"] = _eval_v9.check_board_advice(advice_text, assessment)
     except Exception as exc:
         result["error"] = str(exc)
     return result

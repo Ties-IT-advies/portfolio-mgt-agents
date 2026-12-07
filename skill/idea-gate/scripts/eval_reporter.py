@@ -1,4 +1,4 @@
-"""Report eval results to stdout: V1, V4, V7, V8 summaries and per-run lines."""
+"""Report eval results to stdout: V1, V4, V7, V8, V9 summaries and per-run lines."""
 import importlib.util
 from pathlib import Path
 
@@ -14,11 +14,12 @@ def _load_module(name: str, filename: str):
 
 _eval_expectations = _load_module("eval_expectations", "eval_expectations.py")
 _eval_v4 = _load_module("eval_v4", "eval_v4.py")
+_eval_v9 = _load_module("eval_v9", "eval_v9.py")
 _eval_runner = _load_module("eval_runner", "eval_runner.py")
 
 
 def report(results: list[dict]) -> int:
-    """Print per-run result lines and V1/V7/V8/V4 summaries; return exit code."""
+    """Print per-run result lines and V1/V7/V8/V9/V4 summaries; return exit code."""
     passed = 0
     for r in results:
         if r.get("error"):
@@ -37,6 +38,9 @@ def report(results: list[dict]) -> int:
             v8_line = _eval_expectations.format_run_v8(r["expectations"])
             if v8_line:
                 print(v8_line)
+        v9_line = _eval_v9.format_run_v9(r.get("v9"))
+        if v9_line:
+            print(v9_line)
     print(f"\nV1: {passed}/{len(results)} runs valid")
     v7_line, v7_ok = _eval_expectations.summarize(results)
     if v7_line:
@@ -44,6 +48,9 @@ def report(results: list[dict]) -> int:
     v8_line, v8_ok = _eval_expectations.summarize_v8(results)
     if v8_line:
         print(v8_line)
+    v9_line, v9_ok = _eval_v9.summarize_v9(results)
+    if v9_line:
+        print(v9_line)
     comparisons = _eval_v4.check_v4(results)
     if comparisons is not None:
         for c in comparisons:
@@ -59,4 +66,4 @@ def report(results: list[dict]) -> int:
         f"\nUsage: "
         f"{_eval_runner.format_usage(_eval_runner.total_usage([r.get('usage') for r in results])) or 'unavailable'}"
     )
-    return 0 if passed == len(results) and v7_ok and v8_ok and v4_ok else 1
+    return 0 if passed == len(results) and v7_ok and v8_ok and v9_ok and v4_ok else 1

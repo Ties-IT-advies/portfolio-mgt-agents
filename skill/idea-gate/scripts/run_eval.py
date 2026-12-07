@@ -32,10 +32,11 @@ _cli_utils = _load_module("cli_utils", "cli_utils.py")
 _eval_runner = _load_module("eval_runner", "eval_runner.py")
 _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
 _eval_v9 = _load_module("eval_v9", "eval_v9.py")
+_eval_v5_v6 = _load_module("eval_v5_v6", "eval_v5_v6.py")
 
 
 def _run_claude(fixture_path: Path, model: str) -> tuple:
-    """Call claude headless on fixture_path; return (assessment, answers, usage)."""
+    """Call claude headless on fixture_path; return (assessment, answers, usage, advice_text, proposals, reviewed_docx_path)."""
     stem = fixture_path.stem
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
     answers_path = fixture_path.parent / f"{stem}.answers.json"
@@ -71,7 +72,14 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     except (json.JSONDecodeError, ValueError):
         usage = None
     advice_text = advice_path.read_text(encoding="utf-8") if advice_path.exists() else None
-    return assessment, answers, usage, advice_text
+    proposals_path = fixture_path.parent / f"{stem}.proposals.json"
+    proposals = None
+    if proposals_path.exists():
+        with proposals_path.open(encoding="utf-8") as f:
+            proposals = json.load(f)
+    reviewed_path = fixture_path.parent / f"{stem}.reviewed.docx"
+    reviewed_docx_path = reviewed_path if reviewed_path.exists() else None
+    return assessment, answers, usage, advice_text, proposals, reviewed_docx_path
 
 
 def default_runner(fixture_path: Path) -> tuple:
@@ -85,12 +93,16 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         "passed": False,
         "violations": [],
         "expectations": None,
+        "v5": None,
+        "v6": None,
         "v9": None,
     }
     try:
         assessment, answers, *rest = runner(fixture_path)
         result["usage"] = rest[0] if rest else None
         advice_text = rest[1] if len(rest) > 1 else None
+        proposals = rest[2] if len(rest) > 2 else None
+        reviewed_docx_path = rest[3] if len(rest) > 3 else None
         violations = _validate(assessment, answers)
         result["passed"] = len(violations) == 0
         result["violations"] = violations
@@ -108,6 +120,8 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         advice_path = out_dir / f"{tag}.board-advice.md"
         if advice_text is not None:
             advice_path.write_text(advice_text, encoding="utf-8")
+        result["v5"] = _eval_v5_v6.check_run_v5(proposals, answers)
+        result["v6"] = _eval_v5_v6.check_run_v6(fixture_path, reviewed_docx_path)
         result["v9"] = _eval_v9.check_run_v9(result, advice_path)
     except Exception as exc:
         result["error"] = str(exc)

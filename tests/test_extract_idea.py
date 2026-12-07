@@ -143,3 +143,93 @@ def test_out_flag_writes_utf8_json(tmp_path):
     assert out_path.exists()
     data = json.loads(out_path.read_text(encoding="utf-8"))
     assert "✓" in data["fields"].get("background", "")
+
+
+# --- Single-column layout tests ---
+
+_V9_FIELD_IDS = [
+    "prepared_by", "date", "status",
+    "background", "objective", "sponsor", "people_involved",
+    "costs", "budget", "benefits", "timelines", "risks",
+]
+
+
+def test_real_layout_v9_project_name():
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    assert result["project_name"] == "Slim Voorraadbeheer"
+
+
+def test_real_layout_v9_all_present_fields_extracted():
+    with (_SAMPLES_DIR / "real-layout-v9.yaml").open(encoding="utf-8") as f:
+        sample = yaml.safe_load(f)
+    deleted = set(sample.get("deleted_fields", []))
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    expected_fields = set(_V9_FIELD_IDS) - deleted
+    for fid in expected_fields:
+        assert fid in result["fields"], f"Expected field {fid!r} missing"
+
+
+def test_real_layout_v9_deleted_field_in_missing():
+    with (_SAMPLES_DIR / "real-layout-v9.yaml").open(encoding="utf-8") as f:
+        sample = yaml.safe_load(f)
+    deleted = sample.get("deleted_fields", [])
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    for fid in deleted:
+        assert fid in result["missing_fields"], f"Deleted field {fid!r} not in missing_fields"
+
+
+def test_real_layout_v9_deleted_field_does_not_affect_neighbours():
+    """Fields adjacent to the deleted sponsor row must still be present."""
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    assert "people_involved" in result["fields"]
+    assert "objective" in result["fields"]
+
+
+def test_real_layout_v9_header_values():
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    assert result["fields"]["prepared_by"] == "K. van der Berg, Projectleider"
+    assert result["fields"]["date"] == "2024-03-01"
+    assert result["fields"]["status"] == "Concept"
+
+
+def test_real_layout_v9_body_answer_text():
+    with (_SAMPLES_DIR / "real-layout-v9.yaml").open(encoding="utf-8") as f:
+        sample = yaml.safe_load(f)
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    for fid, value in sample.get("body", {}).items():
+        assert result["fields"].get(fid) == value, (
+            f"Field {fid!r}: expected {value!r}, got {result['fields'].get(fid)!r}"
+        )
+
+
+def test_real_layout_v9_no_unmatched_labels():
+    result = extract_mod.extract(_FIXTURES / "idea-v9-real-layout.docx")
+    assert result["unmatched_labels"] == []
+
+
+def test_real_layout_v12_all_fields_extracted():
+    result = extract_mod.extract(_FIXTURES / "idea-v12-real-layout.docx")
+    for fid in _V12_FIELD_IDS:
+        assert fid in result["fields"], f"Expected field {fid!r} missing"
+
+
+def test_real_layout_v12_body_answer_text():
+    with (_SAMPLES_DIR / "real-layout-v12.yaml").open(encoding="utf-8") as f:
+        sample = yaml.safe_load(f)
+    result = extract_mod.extract(_FIXTURES / "idea-v12-real-layout.docx")
+    for fid, value in sample.get("body", {}).items():
+        assert result["fields"].get(fid) == value, (
+            f"Field {fid!r}: expected {value!r}, got {result['fields'].get(fid)!r}"
+        )
+
+
+def test_real_layout_v12_header_values():
+    result = extract_mod.extract(_FIXTURES / "idea-v12-real-layout.docx")
+    assert result["fields"]["prepared_by"] == "J. de Vries, Projectleider"
+    assert result["fields"]["date"] == "2024-01-15"
+    assert result["fields"]["status"] == "Concept"
+
+
+def test_real_layout_v12_no_unmatched_labels():
+    result = extract_mod.extract(_FIXTURES / "idea-v12-real-layout.docx")
+    assert result["unmatched_labels"] == []

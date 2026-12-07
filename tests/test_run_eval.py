@@ -33,6 +33,7 @@ def _valid_pair():
     assessment = {
         "template_version": "v12",
         "language": "en",
+        "missing_field_questions": [],
         "fields": [
             {
                 "id": fid,

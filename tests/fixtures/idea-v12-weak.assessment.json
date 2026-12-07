@@ -1,0 +1,91 @@
+{
+  "template_version": "v12",
+  "language": "nl",
+  "fields": [
+    {
+      "id": "background",
+      "rating": "insufficient",
+      "quote": "We hebben betere rapportages nodig.",
+      "reason": "De achtergrond noemt het probleem niet concreet: er ontbreekt context over wie last heeft van de huidige situatie en wat de omvang van de impact is.",
+      "question": "Welke concrete problemen ondervinden medewerkers bij het huidige rapportageproces, en wat is de omvang van de impact (bijv. uren per week)?"
+    },
+    {
+      "id": "objective",
+      "rating": "insufficient",
+      "quote": "Het doel is een rapportagetool te implementeren.",
+      "reason": "Het doel beschrijft een activiteit, geen meetbaar resultaat. Er ontbreekt een succesmaatstaf en een opleverdatum.",
+      "question": "Wat is de meetbare succesmaatstaf voor de rapportagetool (bijv. dekkingspercentage van rapporten) en wat is de beoogde opleverdatum?"
+    },
+    {
+      "id": "sponsor",
+      "rating": "insufficient",
+      "quote": "IT-afdeling",
+      "reason": "Een afdelingsnaam is geen individuele sponsor. Er ontbreekt een naam en functietitel.",
+      "question": "Wie is de individuele sponsor met organisatorisch mandaat voor dit project? Graag een naam en functietitel."
+    },
+    {
+      "id": "people_involved",
+      "rating": "insufficient",
+      "quote": "Nog te bepalen.",
+      "reason": "Er zijn nog geen rollen of namen ingevuld. Zonder projectteam is de haalbaarheid niet te beoordelen.",
+      "question": "Wie zijn de voorgestelde projectmanager, inhoudelijk expert en content owner? Graag namen of rollen per categorie."
+    },
+    {
+      "id": "costs",
+      "rating": "insufficient",
+      "quote": "nog te bepalen",
+      "reason": "Er is geen kostenraming aanwezig. Dit is een vereist veld.",
+      "question": "Wat is de geschatte interne capaciteit (uren) en wat zijn de externe projectkosten?"
+    },
+    {
+      "id": "budget",
+      "rating": "point_of_attention",
+      "quote": "Er is budget beschikbaar.",
+      "reason": "Er is geen bedrag of budgetbron vermeld. De bewering dat budget beschikbaar is, is niet onderbouwd.",
+      "question": null
+    },
+    {
+      "id": "benefits",
+      "rating": "insufficient",
+      "quote": "Tijdsbesparing voor medewerkers.",
+      "reason": "De baten zijn niet gekwantificeerd. Er ontbreekt een schatting van de tijdsbesparing of andere meetbare opbrengst.",
+      "question": "Hoeveel uur per week of per jaar wordt er bespaard, en voor hoeveel medewerkers? Zijn er andere baten zoals kostenbesparing of kwaliteitsverbetering?"
+    },
+    {
+      "id": "timelines",
+      "rating": "insufficient",
+      "quote": "Start zo snel mogelijk.",
+      "reason": "Er zijn geen datums of mijlpalen vermeld. 'Zo snel mogelijk' is geen planning.",
+      "question": "Wat is de beoogde startdatum, en welke mijlpalen zijn voorzien (bijv. prototype, pilot, go-live)?"
+    },
+    {
+      "id": "risks",
+      "rating": "insufficient",
+      "quote": "1. Vertraging. 2. Budgetoverschrijding.",
+      "reason": "De risico's zijn benoemd maar missen mitigatieacties en eigenaren. Dit voldoet niet aan de sjablooneisen.",
+      "question": "Wat zijn de mitigatieacties en eigenaren voor elk risico, en zijn er naast vertraging en budgetoverschrijding nog aanvullende risico's voorzien?"
+    },
+    {
+      "id": "strategic_contribution",
+      "rating": "point_of_attention",
+      "quote": "Operationele Excellentie",
+      "reason": "De strategische bijdrage is aangevinkt maar niet toegelicht. De relatie tussen de rapportagetool en de gekozen strategische pijlers is niet uitgewerkt.",
+      "question": null
+    },
+    {
+      "id": "departments_involved",
+      "rating": "insufficient",
+      "quote": "IT",
+      "reason": "Er is slechts één afdeling vermeld. Het is onduidelijk of andere afdelingen betrokken zijn of beïnvloed worden.",
+      "question": "Welke andere afdelingen zijn betrokken bij of worden beïnvloed door dit project?"
+    },
+    {
+      "id": "complexity",
+      "rating": "insufficient",
+      "quote": "Laag.",
+      "reason": "De complexiteitsbeoordeling is niet onderbouwd. Er ontbreekt een toelichting op technische, organisatorische en afhankelijkheidsfactoren.",
+      "question": "Wat maakt dit project technisch en organisatorisch laag-complex? Zijn er afhankelijkheden van andere systemen of teams?"
+    }
+  ],
+  "missing_field_questions": []
+}

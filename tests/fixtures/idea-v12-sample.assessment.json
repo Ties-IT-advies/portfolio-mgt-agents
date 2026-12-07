@@ -1,0 +1,91 @@
+{
+  "template_version": "v12",
+  "language": "nl",
+  "fields": [
+    {
+      "id": "background",
+      "rating": "sufficient",
+      "quote": "alleen telefonisch of per e-mail contact opnemen",
+      "reason": "De achtergrond beschrijft het huidige probleem concreet en legt het effect op klanten en medewerkers uit.",
+      "question": null
+    },
+    {
+      "id": "objective",
+      "rating": "sufficient",
+      "quote": "zelfbedieningsportaal live te hebben voor 500 klanten per Q3 2024",
+      "reason": "Het doel is meetbaar (500 klanten, Q3 2024) en koppelt aan een succesmaatstaf.",
+      "question": null
+    },
+    {
+      "id": "sponsor",
+      "rating": "sufficient",
+      "quote": "M. Bakker, Directeur Klantbeleving",
+      "reason": "De sponsor is een benoemde persoon met een functietitel.",
+      "question": null
+    },
+    {
+      "id": "people_involved",
+      "rating": "sufficient",
+      "quote": "Project Manager: S. Jansen (IT)",
+      "reason": "Rollen en namen zijn vermeld voor projectmanager, inhoudelijk expert en content owner.",
+      "question": null
+    },
+    {
+      "id": "costs",
+      "rating": "sufficient",
+      "quote": "320 uur over 6 maanden",
+      "reason": "Interne capaciteit en externe projectkosten zijn gekwantificeerd.",
+      "question": null
+    },
+    {
+      "id": "budget",
+      "rating": "sufficient",
+      "quote": "€57.000 beschikbaar vanuit het IT-innovatiefonds 2024",
+      "reason": "Het budget is gekwantificeerd, de bron is vermeld en directiegoedkeuring is ontvangen.",
+      "question": null
+    },
+    {
+      "id": "benefits",
+      "rating": "sufficient",
+      "quote": "€30.000/jaar besparing op klantenservice FTE",
+      "reason": "De baten zijn gekwantificeerd met een financiële besparing en een verwachte NPS-verbetering.",
+      "question": null
+    },
+    {
+      "id": "timelines",
+      "rating": "sufficient",
+      "quote": "prototype gereed april 2024, pilot 50 klanten mei 2024, go-live jul",
+      "reason": "De planning bevat datums en duidelijke mijlpalen.",
+      "question": null
+    },
+    {
+      "id": "risks",
+      "rating": "sufficient",
+      "quote": "Leveranciersvertraging — mitigatie: contractuele deadline",
+      "reason": "Risico's zijn beschreven met mitigatieacties en eigenaren.",
+      "question": null
+    },
+    {
+      "id": "strategic_contribution",
+      "rating": "sufficient",
+      "quote": "Operationele Excellentie: Creër een positieve stakeholderervaring",
+      "reason": "De strategische pijler is aangevinkt en er is een directe link naar de klantbeleving uitgewerkt.",
+      "question": null
+    },
+    {
+      "id": "departments_involved",
+      "rating": "sufficient",
+      "quote": "IT, Klantenservice, Marketing",
+      "reason": "Meerdere afdelingen zijn benoemd met een toelichting op de cross-functionele classificatie.",
+      "question": null
+    },
+    {
+      "id": "complexity",
+      "rating": "sufficient",
+      "quote": "Gemiddeld. Technisch: standaard SaaS-integratie",
+      "reason": "De complexiteitsbeoordeling is onderbouwd met technische en organisatorische overwegingen.",
+      "question": null
+    }
+  ],
+  "missing_field_questions": []
+}

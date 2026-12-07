@@ -1,0 +1,14 @@
+{
+  "source": "idea-v9-real-layout",
+  "language": "nl",
+  "proposals": [
+    {
+      "id": "bg-1",
+      "field": "background",
+      "original": "Handmatig voorraadbeheer via Excel leidt tot structurele over- en ondervoorraad.",
+      "replacement": "Handmatig voorraadbeheer via Excel veroorzaakt structurele over- en ondervoorraad.",
+      "reason": "De vervanging vervangt 'leidt tot' door het directere 'veroorzaakt'."
+    }
+  ],
+  "questions": []
+}

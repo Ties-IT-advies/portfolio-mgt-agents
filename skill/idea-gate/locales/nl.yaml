@@ -131,3 +131,8 @@ months:
 
 tracked_changes:
   author: "Idea Gate"
+
+review_summary:
+  tracked_changes: "Bijgehouden wijzigingen"
+  comments: "Opmerkingen"
+  converted: "Omgezet naar vragen"

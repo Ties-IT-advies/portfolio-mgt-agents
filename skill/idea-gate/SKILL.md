@@ -236,3 +236,75 @@ re-validate (Step 6) and re-render. At most 2 retries.
 
 If the advice still exceeds 400 words after 2 retries, stop and report the word count
 to the user. Do not write a partial result.
+
+---
+
+## Step 9 — Write proposals
+
+Output path: `<dir>/<stem>.proposals.json`
+
+For each body field in the assessment with a non-empty answer, consider whether the
+text can be improved. Apply the **Rewrite rule** in `skill/idea-gate/rubric.md`:
+restructure, clarify, make objectives SMART, or correct the language of the original
+text. Work at sentence level — one proposal per sentence or phrase, never a whole
+field, so each change can be accepted or rejected on its own. Write every proposal in
+the document's `language` from the assessment.
+
+If a fact would be needed to improve the text but is absent from the source, write a
+`questions` entry for that field instead of a proposal. Do not invent amounts, dates,
+numbers, benefits, or names.
+
+Write the proposals file following `skill/idea-gate/proposals-format.md`. Then
+validate:
+
+```bash
+python skill/idea-gate/scripts/validate_proposals.py <dir>/<stem>
+```
+
+If violations are reported, correct the proposals file and re-run. At most **2
+retries** (3 total runs). If violations remain after the second retry, stop and report
+every violation to the user.
+
+Run the fact check:
+
+```bash
+python skill/idea-gate/scripts/check_no_new_facts.py <dir>/<stem> --json
+```
+
+Read the JSON output. For each result with `"status": "flagged"`: remove that proposal
+from `proposals` and add an entry to `questions` for its `field`, asking the submitter
+to supply the missing information. Record how many proposals were converted. After any
+removals, re-validate:
+
+```bash
+python skill/idea-gate/scripts/validate_proposals.py <dir>/<stem>
+```
+
+---
+
+## Step 10 — Write reviewed document
+
+```bash
+python skill/idea-gate/scripts/write_tracked_docx.py <dir>/<stem>.docx <dir>/<stem>
+```
+
+This writes `<dir>/<stem>.reviewed.docx` next to the input. The original `.docx` is
+never modified.
+
+If the writer exits 1 and reports `Unplaced proposals: <ids>` on stderr: for each
+unplaced ID, remove that proposal from `proposals` and add a `questions` entry for its
+`field`, asking the submitter to provide the missing information. Record the count of
+removed proposals. Re-validate:
+
+```bash
+python skill/idea-gate/scripts/validate_proposals.py <dir>/<stem>
+```
+
+Then re-run the writer once. If it exits 1 again, stop and report the unplaced
+proposal IDs to the user.
+
+Report to the user, resolving each label via the locale loader:
+
+- **`python skill/idea-gate/scripts/i18n.py review_summary.tracked_changes <language>`:** number of proposals in the final proposals file
+- **`python skill/idea-gate/scripts/i18n.py review_summary.comments <language>`:** number of `questions` entries in the proposals file, plus the count of `insufficient` and `point_of_attention` fields in `assessment.json`, plus the count of entries in `missing_field_questions` in `assessment.json`
+- **`python skill/idea-gate/scripts/i18n.py review_summary.converted <language>`:** total number of proposals removed by the fact check and by unplaced recovery combined

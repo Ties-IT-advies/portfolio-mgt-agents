@@ -291,8 +291,20 @@ python skill/idea-gate/scripts/write_tracked_docx.py <dir>/<stem>.docx <dir>/<st
 This writes `<dir>/<stem>.reviewed.docx` next to the input. The original `.docx` is
 never modified.
 
-Report to the user:
-- **Tracked changes:** number of proposals in the final proposals file
-- **Comments:** number of `questions` entries in the proposals file, plus the count of
-  `insufficient` and `point_of_attention` fields in `assessment.json`
-- **Converted to questions:** number of proposals removed by the fact check
+If the writer exits 1 and reports `Unplaced proposals: <ids>` on stderr: for each
+unplaced ID, remove that proposal from `proposals` and add a `questions` entry for its
+`field`, asking the submitter to provide the missing information. Record the count of
+removed proposals. Re-validate:
+
+```bash
+python skill/idea-gate/scripts/validate_proposals.py <dir>/<stem>
+```
+
+Then re-run the writer once. If it exits 1 again, stop and report the unplaced
+proposal IDs to the user.
+
+Report to the user, resolving each label via the locale loader:
+
+- **`python skill/idea-gate/scripts/i18n.py review_summary.tracked_changes <language>`:** number of proposals in the final proposals file
+- **`python skill/idea-gate/scripts/i18n.py review_summary.comments <language>`:** number of `questions` entries in the proposals file, plus the count of `insufficient` and `point_of_attention` fields in `assessment.json`, plus the count of entries in `missing_field_questions` in `assessment.json`
+- **`python skill/idea-gate/scripts/i18n.py review_summary.converted <language>`:** total number of proposals removed by the fact check and by unplaced recovery combined

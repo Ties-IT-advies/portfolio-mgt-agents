@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Optional
+
+import yaml
 
 
 def config_dir() -> Path:
@@ -26,3 +29,16 @@ def templates_dir() -> Path:
 
 def calibration_dir() -> Path:
     return config_dir() / "calibration"
+
+
+def investment_threshold_eur() -> Optional[int]:
+    """Return the investment threshold in EUR from local config, or None if unset."""
+    path = config_yaml_path()
+    if not path.exists():
+        return None
+    with path.open(encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    threshold = data.get("investment_threshold_eur")
+    if isinstance(threshold, (int, float)) and threshold > 0:
+        return int(threshold)
+    return None

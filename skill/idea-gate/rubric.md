@@ -105,3 +105,90 @@ It does not repeat the rating word or restate the guidance verbatim.
 **For `sufficient`:** name the evidence that satisfies the criterion.
 **For `point_of_attention`:** name what is present and what is missing or unclear.
 **For `insufficient`:** name what is absent or why the answer fails the criterion.
+
+---
+
+## Classification
+
+The agent produces a classification *recommendation* — the Portfolio Manager
+confirms or overrides it (DEC-001, DEC-010). Write the recommendation as
+`classification.level`; write per-criterion evidence as `classification.criteria`.
+
+### Level values
+
+| Value | Meaning |
+|-------|--------|
+| `not_a_project` | The submission describes a business-as-usual activity, an operational task, or an intent without defined start/end and deliverables. |
+| `normal_project` | The submission describes a bounded initiative, but no primary indicator reaches portfolio level. |
+| `portfolio_project` | At least one primary indicator is "high", or the investment exceeds the configured threshold. |
+
+### Criterion: `change`
+
+Apply as a gate first. If the idea describes operational routine rather than a
+bounded change initiative with defined start, end, and deliverables,
+`not_a_project` is appropriate regardless of the other indicators.
+
+### Criterion: `departments`
+
+Note the number of departments named in the `departments_involved` field.
+Cross-functional scope is a supporting indicator but does not on its own
+determine portfolio level.
+
+### Criterion: `strategic_contribution` (primary)
+
+Rate as portfolio-level when the idea addresses multiple objectives across
+groups, or when a single objective is central to the organisation's current
+strategic direction.
+
+### Criterion: `complexity` (primary)
+
+Rate as portfolio-level when the submission describes high technical
+complexity, significant cross-organisational impact, or many external
+dependencies. "High" is judged, not thresholded.
+
+### Criterion: `risk` (primary)
+
+Rate as portfolio-level when the submission identifies risks that could affect
+other initiatives, require executive escalation, or have organisation-wide
+impact. "High" is judged, not thresholded.
+
+### Criterion: `investment` (secondary)
+
+Read the threshold via `local_config.investment_threshold_eur()`. If a
+threshold is configured, compare the submitted cost estimate to it and state
+whether it is above or below. If no threshold is configured, state so
+explicitly — do not infer a default.
+
+### Recommendation logic
+
+If `change` criterion shows the submission is not a project → `not_a_project`.
+
+Otherwise, if any primary criterion (`strategic_contribution`, `complexity`,
+`risk`) is portfolio-level, or if `investment` exceeds the configured
+threshold → `portfolio_project`.
+
+Otherwise → `normal_project`.
+
+---
+
+## Strategic contribution
+
+Write one entry per group in `strategic_contribution.objectives` order from
+`locales/en.yaml`. Groups: `strategic_performance`, `revenue_growth`,
+`operational_excellence`.
+
+**On v9:** Every group is `not_stated` and `explanation` is `null`. The v9
+template lacks the strategic contribution field; nothing is inferred from
+other fields.
+
+**On v12:** Assess each group from the `strategic_contribution` field answer:
+
+- `contributes` — the submitter ticked at least one objective in this group
+  and provided a specific explanation.
+- `no_contribution` — the submitter explicitly indicated no objectives in this
+  group apply, or the explanation clearly excludes this group.
+- `not_stated` — the submitter left this group blank or provided no
+  information about it.
+
+`explanation` must be non-empty text in `language` for `contributes` and
+`no_contribution`. Use `null` only for `not_stated`.

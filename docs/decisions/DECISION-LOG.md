@@ -253,6 +253,34 @@ An empty document has no language. English is the canonical assessment language 
 
 ---
 
+## Entry 10
+
+**Decision ID:** DEC-010
+**Topic:** Assessment Classification Format — Recommendation by Agent, Confirmed by Portfolio Manager
+**Status:** Approved (2026-11-27)
+
+**Decision Made:**
+The assessment includes a machine-generated classification recommendation (`not_a_project`, `normal_project`, or `portfolio_project`) and per-criterion evidence. The Portfolio Manager confirms or overrides the recommendation; the agent never makes the final classification decision (consistent with DEC-001).
+
+**Classification criteria (six, in canonical order):** `change`, `departments`, `strategic_contribution`, `complexity`, `risk`, `investment`.
+
+**Primary factors:** `strategic_contribution`, `complexity`, `risk` — a "high" judgement on any of these marks a portfolio candidate; judged by the agent, not thresholded.
+
+**Secondary factor:** `investment` — compared to the local config threshold when set; if none is configured, the finding states this explicitly (design point 5). The threshold is org-local data, never committed to the repo.
+
+**Strategic contribution per group:** Three groups from `locales/en.yaml` `strategic_contribution.objectives` — `strategic_performance`, `revenue_growth`, `operational_excellence`. On v9, all groups are `not_stated` (the template lacks the strategic contribution field; nothing is inferred from other fields). On v12, the agent rates each group from the submitted `strategic_contribution` field.
+
+**`summary` key:** At most 80 words in the document language. Restates the submitter's content; adds no invented facts (no-invented-facts rule applies).
+
+**Options Considered:**
+- Classification as a hard rule engine — Denied (insufficient field data for deterministic rules across all project types; "high" complexity and risk require contextual judgement)
+- **Agent recommendation confirmed by Portfolio Manager — CHOSEN** (consistent with DEC-001 authority model)
+
+**Rationale:**
+Human authority is preserved for the go/no-go decision. The agent provides structured evidence per criterion so the Portfolio Manager can verify the recommendation rather than accept it blindly. Per DEC-001, agents do not make final classification decisions in Release 1.0.
+
+---
+
 ## Open Items Carried Forward
 
 These are not yet decided and should be resolved before or during early development:

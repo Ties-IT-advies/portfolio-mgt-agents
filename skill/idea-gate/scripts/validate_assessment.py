@@ -19,6 +19,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from validate_rule7 import check_missing_field_questions  # noqa: E402
+from validate_assessment_ext import validate_classification_section  # noqa: E402
 
 
 def _load_body_fields(version: str) -> list[str]:
@@ -155,6 +156,7 @@ def validate(assessment: dict, answers: dict) -> list[str]:
         violations.extend(_check_field_entry(fid, entry, answer))
 
     violations.extend(check_missing_field_questions(assessment))
+    violations.extend(validate_classification_section(assessment))
     return violations
 
 

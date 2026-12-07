@@ -25,6 +25,11 @@ _V12_BODY_FIELDS = [
     "costs", "budget", "benefits", "timelines", "risks",
     "strategic_contribution", "departments_involved", "complexity",
 ]
+_STRATEGIC_GROUPS = ["strategic_performance", "revenue_growth", "operational_excellence"]
+_CRITERIA_ORDER = [
+    "change", "departments", "strategic_contribution",
+    "complexity", "risk", "investment",
+]
 
 
 def _answers(overrides=None):
@@ -48,6 +53,18 @@ def _assessment(field_overrides=None, **top):
     base = {
         "template_version": "v12",
         "language": "en",
+        "summary": "A short summary of the project idea.",
+        "classification": {
+            "level": "normal_project",
+            "criteria": [
+                {"criterion": c, "finding": f"Finding for {c}.", "fields": []}
+                for c in _CRITERIA_ORDER
+            ],
+        },
+        "strategic_contribution": [
+            {"group": g, "contribution": "not_stated", "explanation": None}
+            for g in _STRATEGIC_GROUPS
+        ],
         "missing_field_questions": [],
         "fields": field_overrides if field_overrides is not None else fields,
     }

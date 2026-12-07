@@ -31,6 +31,7 @@ _eval_expectations = _load_module("eval_expectations", "eval_expectations.py")
 _cli_utils = _load_module("cli_utils", "cli_utils.py")
 _eval_runner = _load_module("eval_runner", "eval_runner.py")
 _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
+_eval_v9 = _load_module("eval_v9", "eval_v9.py")
 
 
 def _run_claude(fixture_path: Path, model: str) -> tuple:
@@ -38,8 +39,10 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     stem = fixture_path.stem
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
     answers_path = fixture_path.parent / f"{stem}.answers.json"
+    advice_path = fixture_path.parent / f"{stem}.board-advice.md"
     assessment_path.unlink(missing_ok=True)
     answers_path.unlink(missing_ok=True)
+    advice_path.unlink(missing_ok=True)
     try:
         result = subprocess.run(
             _eval_runner.build_claude_command(fixture_path, model),
@@ -67,7 +70,8 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
         usage = _eval_runner.parse_usage(json.loads(result.stdout))
     except (json.JSONDecodeError, ValueError):
         usage = None
-    return assessment, answers, usage
+    advice_text = advice_path.read_text(encoding="utf-8") if advice_path.exists() else None
+    return assessment, answers, usage, advice_text
 
 
 def default_runner(fixture_path: Path) -> tuple:
@@ -81,10 +85,12 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         "passed": False,
         "violations": [],
         "expectations": None,
+        "v9": None,
     }
     try:
         assessment, answers, *rest = runner(fixture_path)
         result["usage"] = rest[0] if rest else None
+        advice_text = rest[1] if len(rest) > 1 else None
         violations = _validate(assessment, answers)
         result["passed"] = len(violations) == 0
         result["violations"] = violations
@@ -99,6 +105,10 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         (out_dir / f"{tag}.answers.json").write_text(
             json.dumps(answers, indent=2, ensure_ascii=False), encoding="utf-8"
         )
+        advice_path = out_dir / f"{tag}.board-advice.md"
+        if advice_text is not None:
+            advice_path.write_text(advice_text, encoding="utf-8")
+        result["v9"] = _eval_v9.check_run_v9(result, advice_path)
     except Exception as exc:
         result["error"] = str(exc)
     return result

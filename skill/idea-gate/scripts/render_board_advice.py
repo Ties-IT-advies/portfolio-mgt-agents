@@ -30,7 +30,7 @@ def required_headings(lang: str) -> list:
     return [f"## {t(key, lang)}" for key in _SECTION_KEYS]
 
 
-def _open_questions(assessment: dict) -> list:
+def open_questions(assessment: dict) -> list:
     questions = []
     for field in assessment.get("fields", []):
         if field.get("rating") == "insufficient" and field.get("question"):
@@ -50,7 +50,7 @@ def render(assessment: dict, answers: dict) -> str:
     lines.append(f"# {t('board_advice.title', lang)}: {project_name}")
     lines.append("")
 
-    open_qs = _open_questions(assessment)
+    open_qs = open_questions(assessment)
     if open_qs:
         readiness = t("board_advice.readiness.not_ready", lang).format(count=len(open_qs))
     else:

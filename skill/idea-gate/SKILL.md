@@ -98,6 +98,13 @@ For each body field, following `skill/idea-gate/rubric.md`:
 Store the rating as a locale key — `sufficient`, `point_of_attention`, or
 `insufficient` — never as the display string.
 
+If `template_version` is not the newest version, also build `missing_field_questions`:
+load `fields.yaml` and collect all body fields present in the newest version but
+absent from `template_version`, in registry order. For each such field, write one
+question in `language`, grounded in that field's `guidance`, asking the submitter
+to provide exactly that information. These questions will be surfaced to the
+submitter; make them concrete and actionable.
+
 ---
 
 ## Step 5 — Write assessment JSON
@@ -108,6 +115,9 @@ Write the assessment to `<dir>/<stem>.assessment.json`:
 {
   "template_version": "<v9 or v12>",
   "language": "<en or nl>",
+  "missing_field_questions": [
+    {"id": "<field_id>", "question": "<question in document language>"}
+  ],
   "fields": [
     {
       "id": "<field_id>",
@@ -119,6 +129,8 @@ Write the assessment to `<dir>/<stem>.assessment.json`:
   ]
 }
 ```
+
+For the newest template version (`v12`), `missing_field_questions` is `[]`.
 
 Fields must appear in registry order (the order they appear in `fields.yaml`
 for the detected version).
@@ -155,3 +167,13 @@ Present a Markdown table — one row per rated field.
 
 All user-visible labels and rating names must go through the locale loader.
 No display strings hard-coded here.
+
+If `missing_field_questions` is non-empty, add a section below the ratings table:
+
+**Questions for the submitter** (fields not present in this template version):
+
+| Field | Question |
+|-------|----------|
+
+- **Field**: run `python skill/idea-gate/scripts/i18n.py fields.<id>.label <language>`.
+- **Question**: the question from `missing_field_questions`.

@@ -374,6 +374,36 @@ def test_v9_passes_when_runner_returns_valid_advice(tmp_path):
     assert results[0]["v9"]["ok"] is True
 
 
+def test_make_calibrate_runner_passes_pma_exclude_case_env(tmp_path, monkeypatch):
+    """make_calibrate_runner sets PMA_EXCLUDE_CASE in the env passed to subprocess.run."""
+    case_dir = tmp_path / "case-01"
+    case_dir.mkdir()
+    fixture = tmp_path / "idea.docx"
+    fixture.touch()
+
+    captured = []
+
+    class _FakeResult:
+        returncode = 0
+        stderr = ""
+        stdout = ""
+
+    def _fake_run(cmd, **kwargs):
+        captured.append(kwargs.get("env", {}))
+        return _FakeResult()
+
+    monkeypatch.setattr(_mod.subprocess, "run", _fake_run)
+
+    runner = _mod.make_calibrate_runner(case_dir)
+    with pytest.raises(RuntimeError):  # assessment/answers files not written
+        runner(fixture)
+
+    assert captured, "subprocess.run was never called"
+    env = captured[0]
+    assert "PMA_EXCLUDE_CASE" in env
+    assert env["PMA_EXCLUDE_CASE"] == "case-01"
+
+
 def test_pairs_runner_uses_model_arg(tmp_path, monkeypatch):
     """In --pairs mode, runner calls _run_claude with the --model argument."""
     import sys

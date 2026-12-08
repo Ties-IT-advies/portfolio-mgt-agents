@@ -31,7 +31,7 @@ _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
 _eval_v9 = _load_module("eval_v9", "eval_v9.py")
 _eval_v5_v6 = _load_module("eval_v5_v6", "eval_v5_v6.py")
 
-def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = None) -> tuple:
+def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = None, env: dict | None = None) -> tuple:
     """Call claude headless on fixture_path; return (assessment, answers, usage, advice_text, proposals, reviewed_docx_path)."""
     stem = fixture_path.stem
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
@@ -53,6 +53,7 @@ def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = 
             stdin=subprocess.DEVNULL,
             cwd=_REPO_ROOT,
             timeout=timeout,
+            env=env,
         )
     except subprocess.TimeoutExpired:
         raise RuntimeError(f"claude timed out after {timeout}s")
@@ -87,7 +88,8 @@ def make_calibrate_runner(case_dir: Path, model: str | None = None):
     """Return a runner that adds --add-dir case_dir so claude can write there."""
     if model is None:
         model = _eval_runner.DEFAULT_MODEL
-    return lambda path: _run_claude(path, model, extra_dirs=[case_dir])
+    env = _eval_runner.make_calibrate_env(case_dir)
+    return lambda path: _run_claude(path, model, extra_dirs=[case_dir], env=env)
 
 def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
     result = {

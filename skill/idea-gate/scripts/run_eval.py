@@ -13,7 +13,6 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).parent.parent.parent.parent
 _DEFAULT_FIXTURE_GLOB = "tests/fixtures/*.docx"
 _EVAL_OUT_DIR = _REPO_ROOT / ".eval-out"
-_RUN_TIMEOUT_S = 600
 
 def _load_module(name: str, filename: str):
     spec = importlib.util.spec_from_file_location(
@@ -45,6 +44,7 @@ def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = 
     advice_path.unlink(missing_ok=True)
     proposals_path.unlink(missing_ok=True)
     reviewed_path.unlink(missing_ok=True)
+    timeout = _eval_runner.get_run_timeout()
     try:
         result = subprocess.run(
             _eval_runner.build_claude_command(fixture_path, model, extra_dirs),
@@ -52,10 +52,10 @@ def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = 
             text=True,
             stdin=subprocess.DEVNULL,
             cwd=_REPO_ROOT,
-            timeout=_RUN_TIMEOUT_S,
+            timeout=timeout,
         )
     except subprocess.TimeoutExpired:
-        raise RuntimeError(f"claude timed out after {_RUN_TIMEOUT_S}s")
+        raise RuntimeError(f"claude timed out after {timeout}s")
     if result.returncode != 0:
         raise RuntimeError(
             f"claude exited {result.returncode}: {result.stderr.strip()}"

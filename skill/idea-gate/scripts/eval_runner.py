@@ -1,7 +1,29 @@
 """Build the claude command and parse usage from its JSON output."""
+import os
+import sys
 from pathlib import Path
 
 DEFAULT_MODEL = "sonnet"
+DEFAULT_RUN_TIMEOUT_S = 1200
+
+
+def get_run_timeout() -> int:
+    """Return the run timeout in seconds; overridable with PMA_RUN_TIMEOUT_S env var."""
+    raw = os.environ.get("PMA_RUN_TIMEOUT_S")
+    if raw is None:
+        return DEFAULT_RUN_TIMEOUT_S
+    try:
+        value = int(raw)
+        if value <= 0:
+            raise ValueError("non-positive")
+        return value
+    except (ValueError, TypeError):
+        print(
+            f"Warning: PMA_RUN_TIMEOUT_S={raw!r} is not a valid positive integer; "
+            f"using default {DEFAULT_RUN_TIMEOUT_S}s",
+            file=sys.stderr,
+        )
+        return DEFAULT_RUN_TIMEOUT_S
 _ALLOWED_TOOLS = "Read,Write,Bash(python skill/idea-gate/scripts/*)"
 
 

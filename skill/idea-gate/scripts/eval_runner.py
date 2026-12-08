@@ -91,6 +91,11 @@ def format_usage(usage: dict | None) -> str:
     return "  ".join(parts)
 
 
+def make_calibrate_env(case_dir: Path) -> dict:
+    """Return an env dict with PMA_EXCLUDE_CASE set to case_dir.name."""
+    return {**os.environ, "PMA_EXCLUDE_CASE": case_dir.name}
+
+
 def total_usage(usages: list) -> dict | None:
     """Sum a list of usage dicts; return None if all are None or empty."""
     result: dict = {}

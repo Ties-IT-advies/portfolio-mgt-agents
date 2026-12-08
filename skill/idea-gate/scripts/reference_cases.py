@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
@@ -20,6 +21,9 @@ def _load_module(name: str, filename: str):
     return mod
 
 
+_detect_version_mod = _load_module("detect_version", "detect_version.py")
+
+
 def _body_field_ids(version: str) -> list[str]:
     with _FIELDS_PATH.open(encoding="utf-8") as f:
         data = yaml.safe_load(f)
@@ -29,25 +33,22 @@ def _body_field_ids(version: str) -> list[str]:
     ]
 
 
-def _v12_only_ids() -> list[str]:
-    with _FIELDS_PATH.open(encoding="utf-8") as f:
-        data = yaml.safe_load(f)
-    return [
-        e["id"] for e in data["fields"]
-        if "v12" in e.get("versions", []) and "v9" not in e.get("versions", [])
-    ]
-
-
-def _case_dirs(calibration_dir: Path, exclude_doc: Path | None) -> list[Path]:
+def _case_dirs(calibration_dir: Path, exclude_doc: Path | None, exclude_case: str | None = None) -> list[Path]:
     if not calibration_dir.exists():
         return []
     cases = [
         p for p in calibration_dir.iterdir()
         if p.is_dir() and (p / "idea.docx").exists() and (p / "verdict.yaml").exists()
     ]
+    if exclude_case is not None:
+        cases = [c for c in cases if c.name != exclude_case]
     if exclude_doc is not None:
         exclude_resolved = exclude_doc.resolve()
-        cases = [c for c in cases if (c / "idea.docx").resolve() != exclude_resolved]
+        def _matches(c: Path) -> bool:
+            if (c / "idea.docx").resolve() == exclude_resolved:
+                return True
+            return exclude_doc.name == "idea.docx" and c.name == exclude_doc.parent.name
+        cases = [c for c in cases if not _matches(c)]
     return sorted(cases, key=lambda p: p.stat().st_mtime, reverse=True)
 
 
@@ -74,7 +75,8 @@ def list_reference_cases(
     extractor=None,
 ) -> str | None:
     """Return formatted reference case text, or None when no cases are available."""
-    cases = _case_dirs(calibration_dir, exclude_doc)[:max_cases]
+    exclude_case = os.environ.get("PMA_EXCLUDE_CASE")
+    cases = _case_dirs(calibration_dir, exclude_doc, exclude_case)[:max_cases]
     if not cases:
         return None
 
@@ -82,14 +84,13 @@ def list_reference_cases(
         extractor = _load_module("extract_idea", "extract_idea.py").extract
 
     _verdict_loader = _load_module("verdict_loader", "verdict_loader.py")
-    v12_only = _v12_only_ids()
+    v12_only = _detect_version_mod._load_v12_only_ids(_FIELDS_PATH)
 
     blocks = []
     for case_dir in cases:
         try:
             answers = extractor(case_dir / "idea.docx")
-            field_keys = set(answers.get("fields", {}).keys())
-            version = "v12" if any(fid in field_keys for fid in v12_only) else "v9"
+            version = _detect_version_mod.detect_version(answers, v12_only)
             field_ids = _body_field_ids(version)
             verdict = _verdict_loader.load_verdict(case_dir / "verdict.yaml", field_ids)
             blocks.append(_format_case(case_dir, answers, version, verdict))

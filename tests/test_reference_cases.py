@@ -122,3 +122,29 @@ def test_output_includes_field_answers_and_ratings(tmp_path):
     assert "background: point_of_attention" in result
     assert "classification: normal_project" in result
     assert "Answer for background" in result
+
+
+def test_pma_exclude_case_env_excludes_case(tmp_path, monkeypatch):
+    cal_dir = tmp_path / "calibration"
+    cal_dir.mkdir()
+    _make_case(cal_dir, "case-01")
+    _make_case(cal_dir, "case-02")
+    monkeypatch.setenv("PMA_EXCLUDE_CASE", "case-01")
+    result = _mod.list_reference_cases(cal_dir, extractor=_extractor)
+    assert result is not None
+    assert "case-01" not in result
+    assert "case-02" in result
+
+
+def test_exclude_doc_name_fallback_excludes_case(tmp_path):
+    """exclude_doc matches via parent-name fallback when path resolution differs."""
+    cal_dir = tmp_path / "calibration"
+    cal_dir.mkdir()
+    _make_case(cal_dir, "case-01")
+    _make_case(cal_dir, "case-02")
+    # Path that won't resolve to the actual case dir but has matching parent name
+    fake_path = Path("/nonexistent") / "case-01" / "idea.docx"
+    result = _mod.list_reference_cases(cal_dir, exclude_doc=fake_path, extractor=_extractor)
+    assert result is not None
+    assert "case-01" not in result
+    assert "case-02" in result

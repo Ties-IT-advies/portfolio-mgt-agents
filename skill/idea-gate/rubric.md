@@ -157,15 +157,23 @@ confirms or overrides it (DEC-001, DEC-010). Write the recommendation as
 
 | Value | Meaning |
 |-------|--------|
-| `not_a_project` | The submission describes a business-as-usual activity, an operational task, or an intent without defined start/end and deliverables. |
+| `not_a_project` | Work that fits within a department's line responsibility or an existing supplier contract, or regular development or maintenance work with a small team, limited budget, and low risk. This holds even when the work involves preparation, planning, and realisation. Also covers an intent without a defined start, end, and deliverables. |
 | `normal_project` | The submission describes a bounded initiative, but no primary indicator reaches portfolio level. |
-| `portfolio_project` | At least one primary indicator is "high", or the investment exceeds the configured threshold. |
+| `portfolio_project` | Strategic contribution combined with high complexity or high risk. |
 
 ### Criterion: `change`
 
-Apply as a gate first. If the idea describes operational routine rather than a
-bounded change initiative with defined start, end, and deliverables,
-`not_a_project` is appropriate regardless of the other indicators.
+Apply as a gate first. If the idea describes work within a department's line
+responsibility, an existing supplier contract, or regular development or
+maintenance work with a small team, limited budget, and low risk,
+`not_a_project` is appropriate regardless of the other indicators. This holds
+even when such work involves preparation, planning, and realisation.
+
+An initiative with a defined start, end, and deliverables is still
+`not_a_project` if it fits the patterns above.
+
+An intent without a defined start, end, and deliverables is also
+`not_a_project`.
 
 ### Criterion: `departments`
 
@@ -179,11 +187,19 @@ Rate as portfolio-level when the idea addresses multiple objectives across
 groups, or when a single objective is central to the organisation's current
 strategic direction.
 
+**On v9:** The per-group entries are all `not_stated` (see
+[Strategic contribution](#strategic-contribution)); nothing is inferred from
+them. The criterion itself is still judged from strategic aims stated anywhere
+in the document — for example, revenue growth targets or strategic themes the
+submitter names. The `not_stated` entries apply to the per-group breakdown
+only, not to this classification criterion.
+
 ### Criterion: `complexity` (primary)
 
-Rate as portfolio-level when the submission describes high technical
-complexity, significant cross-organisational impact, or many external
-dependencies. "High" is judged, not thresholded.
+Rate as portfolio-level when several departments must change together, there
+are several systems or integrations with organisation-wide impact, or there is
+high uncertainty. Dependencies on external suppliers alone do not make
+complexity high.
 
 ### Criterion: `risk` (primary)
 
@@ -198,13 +214,20 @@ threshold is configured, compare the submitted cost estimate to it and state
 whether it is above or below. If no threshold is configured, state so
 explicitly — do not infer a default.
 
+### Unclear scope
+
+When the end goal or current state has to be determined internally, recommend
+`normal_project`. Breadth alone is not a reason to escalate to
+`portfolio_project`. Note in the finding that re-classification may follow
+after the discovery phase.
+
 ### Recommendation logic
 
 If `change` criterion shows the submission is not a project → `not_a_project`.
 
-Otherwise, if any primary criterion (`strategic_contribution`, `complexity`,
-`risk`) is portfolio-level, or if `investment` exceeds the configured
-threshold → `portfolio_project`.
+If `strategic_contribution` is portfolio-level and at least one of `complexity`
+or `risk` is portfolio-level → `portfolio_project`. Investment above the
+configured threshold strengthens the case but is not decisive alone.
 
 Otherwise → `normal_project`.
 

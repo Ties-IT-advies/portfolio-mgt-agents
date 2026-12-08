@@ -75,6 +75,14 @@ Capture the output as `template_version` (`v9` or `v12`).
 
 ## Step 4 — Rate each body field
 
+**Load reference cases.** Run:
+
+```bash
+python skill/idea-gate/scripts/reference_cases.py --exclude-doc <dir>/<stem>.docx
+```
+
+If the output shows reference cases, use them as examples of the Portfolio Manager's standard — they show how the PM rates answers like those in the document being assessed. The rubric still governs. **Never** copy facts, names or amounts from a reference case into the assessment, summary, Board advice or proposals.
+
 Load `skill/idea-gate/fields.yaml`. Filter to body fields (`section: body`) for
 the detected `template_version`, in registry order.
 

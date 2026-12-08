@@ -4,17 +4,16 @@ Library: from run_eval import run_eval
 """
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-
 _REPO_ROOT = Path(__file__).parent.parent.parent.parent
 _DEFAULT_FIXTURE_GLOB = "tests/fixtures/*.docx"
 _EVAL_OUT_DIR = _REPO_ROOT / ".eval-out"
 _RUN_TIMEOUT_S = 600
-
 
 def _load_module(name: str, filename: str):
     spec = importlib.util.spec_from_file_location(
@@ -24,7 +23,6 @@ def _load_module(name: str, filename: str):
     spec.loader.exec_module(mod)
     return mod
 
-
 _validate = _load_module("validate_assessment", "validate_assessment.py").validate
 _eval_helpers = _load_module("eval_helpers", "eval_helpers.py")
 _eval_expectations = _load_module("eval_expectations", "eval_expectations.py")
@@ -32,17 +30,21 @@ _cli_utils = _load_module("cli_utils", "cli_utils.py")
 _eval_runner = _load_module("eval_runner", "eval_runner.py")
 _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
 _eval_v9 = _load_module("eval_v9", "eval_v9.py")
-
+_eval_v5_v6 = _load_module("eval_v5_v6", "eval_v5_v6.py")
 
 def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = None) -> tuple:
-    """Call claude headless on fixture_path; return (assessment, answers, usage)."""
+    """Call claude headless on fixture_path; return (assessment, answers, usage, advice_text, proposals, reviewed_docx_path)."""
     stem = fixture_path.stem
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
     answers_path = fixture_path.parent / f"{stem}.answers.json"
     advice_path = fixture_path.parent / f"{stem}.board-advice.md"
+    proposals_path = fixture_path.parent / f"{stem}.proposals.json"
+    reviewed_path = fixture_path.parent / f"{stem}.reviewed.docx"
     assessment_path.unlink(missing_ok=True)
     answers_path.unlink(missing_ok=True)
     advice_path.unlink(missing_ok=True)
+    proposals_path.unlink(missing_ok=True)
+    reviewed_path.unlink(missing_ok=True)
     try:
         result = subprocess.run(
             _eval_runner.build_claude_command(fixture_path, model, extra_dirs),
@@ -71,19 +73,21 @@ def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = 
     except (json.JSONDecodeError, ValueError):
         usage = None
     advice_text = advice_path.read_text(encoding="utf-8") if advice_path.exists() else None
-    return assessment, answers, usage, advice_text
-
+    proposals = None
+    if proposals_path.exists():
+        with proposals_path.open(encoding="utf-8") as f:
+            proposals = json.load(f)
+    reviewed_docx_path = reviewed_path if reviewed_path.exists() else None
+    return assessment, answers, usage, advice_text, proposals, reviewed_docx_path
 
 def default_runner(fixture_path: Path) -> tuple:
     return _run_claude(fixture_path, _eval_runner.DEFAULT_MODEL)
-
 
 def make_calibrate_runner(case_dir: Path, model: str | None = None):
     """Return a runner that adds --add-dir case_dir so claude can write there."""
     if model is None:
         model = _eval_runner.DEFAULT_MODEL
     return lambda path: _run_claude(path, model, extra_dirs=[case_dir])
-
 
 def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
     result = {
@@ -92,12 +96,16 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         "passed": False,
         "violations": [],
         "expectations": None,
+        "v5": None,
+        "v6": None,
         "v9": None,
     }
     try:
         assessment, answers, *rest = runner(fixture_path)
         result["usage"] = rest[0] if rest else None
         advice_text = rest[1] if len(rest) > 1 else None
+        proposals = rest[2] if len(rest) > 2 else None
+        reviewed_docx_path = rest[3] if len(rest) > 3 else None
         violations = _validate(assessment, answers)
         result["passed"] = len(violations) == 0
         result["violations"] = violations
@@ -115,11 +123,18 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         advice_path = out_dir / f"{tag}.board-advice.md"
         if advice_text is not None:
             advice_path.write_text(advice_text, encoding="utf-8")
+        if proposals is not None:
+            (out_dir / f"{tag}.proposals.json").write_text(
+                json.dumps(proposals, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        if reviewed_docx_path is not None:
+            shutil.copy(str(reviewed_docx_path), str(out_dir / f"{tag}.reviewed.docx"))
+        result["v5"] = _eval_v5_v6.check_run_v5(proposals, answers)
+        result["v6"] = _eval_v5_v6.check_run_v6(fixture_path, reviewed_docx_path)
         result["v9"] = _eval_v9.check_run_v9(result, advice_path)
     except Exception as exc:
         result["error"] = str(exc)
     return result
-
 
 def run_eval(
     fixture_paths: list[Path],
@@ -140,10 +155,8 @@ def run_eval(
             results.append(_run_one(fixture_path, run_index, out_dir, runner))
     return results
 
-
 def _report(results: list[dict]) -> int:
     return _eval_reporter.report(results)
-
 
 def main() -> int:
     _cli_utils.configure_utf8_streams()
@@ -179,7 +192,6 @@ def main() -> int:
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return _report(results)
-
 
 if __name__ == "__main__":
     sys.exit(main())

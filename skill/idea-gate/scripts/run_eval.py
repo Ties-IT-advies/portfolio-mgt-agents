@@ -10,12 +10,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-
 _REPO_ROOT = Path(__file__).parent.parent.parent.parent
 _DEFAULT_FIXTURE_GLOB = "tests/fixtures/*.docx"
 _EVAL_OUT_DIR = _REPO_ROOT / ".eval-out"
 _RUN_TIMEOUT_S = 600
-
 
 def _load_module(name: str, filename: str):
     spec = importlib.util.spec_from_file_location(
@@ -24,7 +22,6 @@ def _load_module(name: str, filename: str):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-
 
 _validate = _load_module("validate_assessment", "validate_assessment.py").validate
 _eval_helpers = _load_module("eval_helpers", "eval_helpers.py")
@@ -35,8 +32,7 @@ _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
 _eval_v9 = _load_module("eval_v9", "eval_v9.py")
 _eval_v5_v6 = _load_module("eval_v5_v6", "eval_v5_v6.py")
 
-
-def _run_claude(fixture_path: Path, model: str) -> tuple:
+def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = None) -> tuple:
     """Call claude headless on fixture_path; return (assessment, answers, usage, advice_text, proposals, reviewed_docx_path)."""
     stem = fixture_path.stem
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
@@ -51,7 +47,7 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     reviewed_path.unlink(missing_ok=True)
     try:
         result = subprocess.run(
-            _eval_runner.build_claude_command(fixture_path, model),
+            _eval_runner.build_claude_command(fixture_path, model, extra_dirs),
             capture_output=True,
             text=True,
             stdin=subprocess.DEVNULL,
@@ -84,10 +80,14 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     reviewed_docx_path = reviewed_path if reviewed_path.exists() else None
     return assessment, answers, usage, advice_text, proposals, reviewed_docx_path
 
-
 def default_runner(fixture_path: Path) -> tuple:
     return _run_claude(fixture_path, _eval_runner.DEFAULT_MODEL)
 
+def make_calibrate_runner(case_dir: Path, model: str | None = None):
+    """Return a runner that adds --add-dir case_dir so claude can write there."""
+    if model is None:
+        model = _eval_runner.DEFAULT_MODEL
+    return lambda path: _run_claude(path, model, extra_dirs=[case_dir])
 
 def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
     result = {
@@ -136,7 +136,6 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         result["error"] = str(exc)
     return result
 
-
 def run_eval(
     fixture_paths: list[Path],
     runs: int,
@@ -156,10 +155,8 @@ def run_eval(
             results.append(_run_one(fixture_path, run_index, out_dir, runner))
     return results
 
-
 def _report(results: list[dict]) -> int:
     return _eval_reporter.report(results)
-
 
 def main() -> int:
     _cli_utils.configure_utf8_streams()
@@ -195,7 +192,6 @@ def main() -> int:
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return _report(results)
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -51,6 +51,28 @@ def test_command_includes_allowed_tools():
     assert "--allowedTools" in cmd
 
 
+def test_no_extra_dirs_by_default():
+    cmd = _mod.build_claude_command(Path("test.docx"), _mod.DEFAULT_MODEL)
+    assert "--add-dir" not in cmd
+
+
+def test_extra_dirs_single():
+    dirs = [Path("/config/calibration/case-01")]
+    cmd = _mod.build_claude_command(Path("test.docx"), _mod.DEFAULT_MODEL, extra_dirs=dirs)
+    assert "--add-dir" in cmd
+    idx = cmd.index("--add-dir")
+    assert cmd[idx + 1] == "/config/calibration/case-01"
+
+
+def test_extra_dirs_multiple():
+    dirs = [Path("/dir1"), Path("/dir2")]
+    cmd = _mod.build_claude_command(Path("test.docx"), _mod.DEFAULT_MODEL, extra_dirs=dirs)
+    indices = [i for i, v in enumerate(cmd) if v == "--add-dir"]
+    assert len(indices) == 2
+    assert cmd[indices[0] + 1] == "/dir1"
+    assert cmd[indices[1] + 1] == "/dir2"
+
+
 def test_parse_usage_full():
     data = {
         "num_turns": 5,

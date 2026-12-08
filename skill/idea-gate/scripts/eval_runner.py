@@ -5,9 +5,11 @@ DEFAULT_MODEL = "sonnet"
 _ALLOWED_TOOLS = "Read,Write,Bash(python skill/idea-gate/scripts/*)"
 
 
-def build_claude_command(fixture_path: Path, model: str) -> list[str]:
+def build_claude_command(
+    fixture_path: Path, model: str, extra_dirs: list[Path] | None = None
+) -> list[str]:
     """Return the claude subprocess argv for a given fixture and model."""
-    return [
+    cmd = [
         "claude", "-p", f"Assess {fixture_path}",
         "--output-format", "json",
         "--allowedTools", _ALLOWED_TOOLS,
@@ -15,6 +17,9 @@ def build_claude_command(fixture_path: Path, model: str) -> list[str]:
         "--strict-mcp-config",
         "--setting-sources", "project,local",
     ]
+    for d in (extra_dirs or []):
+        cmd += ["--add-dir", str(d)]
+    return cmd
 
 
 def parse_usage(data: dict) -> dict | None:

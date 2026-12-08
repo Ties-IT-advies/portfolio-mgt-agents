@@ -31,6 +31,10 @@ def calibration_dir() -> Path:
     return config_dir() / "calibration"
 
 
+def calibration_runs_dir() -> Path:
+    return config_dir() / "calibration-runs"
+
+
 def investment_threshold_eur() -> Optional[int]:
     """Return the investment threshold in EUR from local config, or None if unset."""
     path = config_yaml_path()

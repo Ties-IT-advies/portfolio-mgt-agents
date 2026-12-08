@@ -9,8 +9,10 @@ if str(_SCRIPTS) not in sys.path:
 from check_no_new_facts import _run as _check_facts_run  # noqa: E402
 
 
-def _collect_cell_texts(doc) -> list[str]:
+def _collect_doc_texts(doc) -> list[str]:
     texts = []
+    for para in doc.paragraphs:
+        texts.append(para.text)
     for table in doc.tables:
         for row in table.rows:
             for cell in row.cells:
@@ -40,7 +42,7 @@ def check_run_v6(fixture_path: Path, reviewed_docx_path: Path | None) -> dict:
     original_doc = Document(str(fixture_path))
     reviewed_doc = Document(str(reviewed_docx_path))
     reject_all(reviewed_doc)
-    if _collect_cell_texts(original_doc) == _collect_cell_texts(reviewed_doc):
+    if _collect_doc_texts(original_doc) == _collect_doc_texts(reviewed_doc):
         return {"ok": True, "errors": []}
     return {"ok": False, "errors": ["reject-all text mismatch"]}
 

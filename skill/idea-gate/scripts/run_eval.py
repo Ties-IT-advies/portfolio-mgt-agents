@@ -4,6 +4,7 @@ Library: from run_eval import run_eval
 """
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -41,9 +42,13 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
     answers_path = fixture_path.parent / f"{stem}.answers.json"
     advice_path = fixture_path.parent / f"{stem}.board-advice.md"
+    proposals_path = fixture_path.parent / f"{stem}.proposals.json"
+    reviewed_path = fixture_path.parent / f"{stem}.reviewed.docx"
     assessment_path.unlink(missing_ok=True)
     answers_path.unlink(missing_ok=True)
     advice_path.unlink(missing_ok=True)
+    proposals_path.unlink(missing_ok=True)
+    reviewed_path.unlink(missing_ok=True)
     try:
         result = subprocess.run(
             _eval_runner.build_claude_command(fixture_path, model),
@@ -72,12 +77,10 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     except (json.JSONDecodeError, ValueError):
         usage = None
     advice_text = advice_path.read_text(encoding="utf-8") if advice_path.exists() else None
-    proposals_path = fixture_path.parent / f"{stem}.proposals.json"
     proposals = None
     if proposals_path.exists():
         with proposals_path.open(encoding="utf-8") as f:
             proposals = json.load(f)
-    reviewed_path = fixture_path.parent / f"{stem}.reviewed.docx"
     reviewed_docx_path = reviewed_path if reviewed_path.exists() else None
     return assessment, answers, usage, advice_text, proposals, reviewed_docx_path
 
@@ -120,6 +123,12 @@ def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:
         advice_path = out_dir / f"{tag}.board-advice.md"
         if advice_text is not None:
             advice_path.write_text(advice_text, encoding="utf-8")
+        if proposals is not None:
+            (out_dir / f"{tag}.proposals.json").write_text(
+                json.dumps(proposals, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        if reviewed_docx_path is not None:
+            shutil.copy(str(reviewed_docx_path), str(out_dir / f"{tag}.reviewed.docx"))
         result["v5"] = _eval_v5_v6.check_run_v5(proposals, answers)
         result["v6"] = _eval_v5_v6.check_run_v6(fixture_path, reviewed_docx_path)
         result["v9"] = _eval_v9.check_run_v9(result, advice_path)

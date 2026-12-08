@@ -119,6 +119,25 @@ def test_v6_different_content_fails(tmp_path):
     assert result["errors"]
 
 
+def test_v6_body_paragraph_mismatch_fails(tmp_path):
+    """Body paragraph differs but table content is the same — V6 must fail."""
+    orig = Document()
+    orig.add_paragraph("Original title paragraph")
+    orig.add_table(1, 1).cell(0, 0).paragraphs[0].text = "Same cell"
+    orig_path = tmp_path / "orig.docx"
+    orig.save(str(orig_path))
+
+    reviewed = Document()
+    reviewed.add_paragraph("Different title paragraph")
+    reviewed.add_table(1, 1).cell(0, 0).paragraphs[0].text = "Same cell"
+    rev_path = tmp_path / "reviewed.docx"
+    reviewed.save(str(rev_path))
+
+    result = _v5_v6.check_run_v6(orig_path, rev_path)
+    assert result["ok"] is False, "body paragraph mismatch must fail V6"
+    assert result["errors"]
+
+
 def test_v6_summarize_all_pass():
     results = [
         {"v6": {"ok": True, "errors": []}},
@@ -144,6 +163,20 @@ def test_v6_summarize_no_v6_results():
     line, ok = _v5_v6.summarize_v6(results)
     assert line is None
     assert ok is True
+
+
+# ---------------------------------------------------------------------------
+# Stale-file scenario
+# ---------------------------------------------------------------------------
+
+def test_v5_v6_stale_file_runner_returns_none():
+    """When runner returns None for proposals/reviewed_docx (run skipped steps 9-10),
+    V5 and V6 fail — not silently pass using stale on-disk data from a prior run."""
+    answers = {"fields": {"background": "Some background text."}}
+    v5 = _v5_v6.check_run_v5(None, answers)
+    v6 = _v5_v6.check_run_v6(FIXTURES / "idea-v12-sample.docx", None)
+    assert v5["ok"] is False
+    assert v6["ok"] is False
 
 
 # ---------------------------------------------------------------------------

@@ -8,34 +8,67 @@ version or document language.
 
 ## Ratings
 
-Apply exactly one rating to each body field. The rating is stored as a locale
-key; display text is loaded at render time.
+### Core principle
+
+A project idea does not need to be complete. A field is `sufficient` when the
+submitter has visibly put significant thought into it. Further investigation in
+the definition and design phases is expected and is not a shortcoming.
+
+A field is judged on the **whole document**: information given elsewhere counts
+for the field being rated.
 
 ### `sufficient`
 
-The answer addresses the field's guidance fully. The required elements are
-present — a name where one is asked for, a measure where measurability is
-required, an explanation where reasoning is expected. A reviewer would not
-hold back the submission on this field's account.
+The answer addresses the field's guidance. A reviewer would not hold back the
+submission on this field's account.
 
 ### `point_of_attention`
 
-The answer partially addresses the guidance. Something useful is present, but
-at least one required element is missing, vague, or unsubstantiated. A
-reviewer would flag this field but would not block the submission on it alone.
-Use this rating when the submitter made a genuine attempt that falls short on
-one criterion, not on most.
+An open point that genuinely needs follow-up. Something useful is present, but
+at least one element is missing or unclear. A reviewer would flag this field
+but would not block the submission on it alone.
 
 ### `insufficient`
 
-The answer fails to meet the guidance. This rating applies when:
+The field shows no real thought, or breaks one of the explicit field rules
+below. This rating applies when:
 
 - the answer is empty,
 - the answer is a placeholder ("TBD", "nader te bepalen", "n.v.t." without
-  further explanation),
+  further explanation), unless a field rule accepts it (e.g. project manager
+  listed as TBD),
 - the answer is a copy of the guidance text itself (the reader script strips
   recognised guidance strings; check the extracted answer, not the raw cell),
 - or the answer is so vague that no real information is conveyed.
+
+---
+
+## Field rules
+
+These rules apply per field and take precedence over all other sections in
+this rubric, including the general rating guidance and the uncertainty rule.
+
+**Sponsor:** A role or function is sufficient. Names are normally given but
+may be removed by anonymization.
+
+**People involved:** A project manager listed as TBD is normal — project
+managers are assigned after the idea phase is approved.
+
+**Objective / Benefits:** A clear goal with indicators is sufficient. Targets,
+baselines, and benefit downsides are not required at idea stage.
+
+**Costs:** A partial estimate is sufficient. No amount at all →
+`point_of_attention`.
+
+**Budget:** Must be specified or at least estimated. Approval means approval
+by the Portfolio Board; verbal approval by an individual, even a board member,
+is `insufficient`.
+
+**Timelines:** Milestones are sufficient. A start date or certainty estimate
+is not required.
+
+**Risks:** Described risks with mitigations are sufficient. An owner per risk
+is not required.
 
 ---
 
@@ -45,6 +78,10 @@ Apply this rule when an answer contains an estimate, a range, or an
 acknowledged gap in knowledge. It determines whether the field is
 `point_of_attention` or `insufficient`; it does not override a `sufficient`
 rating.
+
+Open points that are normal at idea stage — a project manager listed as TBD,
+an approximate cost range, milestones pending a future decision — are not
+unexplained gaps.
 
 ### Explained uncertainty → `point_of_attention`
 
@@ -65,7 +102,9 @@ Rate `insufficient` when the answer has one of these patterns:
 - empty or placeholder text ("TBD", "nader te bepalen")
 - uncertainty stated without an estimate ("costs are still unknown")
 - an estimate or range given without any explanation of why it is uncertain
-  or when it will be resolved
+  or when it will be resolved — unless a field rule accepts a partial estimate
+  for that field (for Costs, a bare estimate is `sufficient`; for Budget, a
+  bare estimate is at least `point_of_attention`)
 
 A number without context is an unexplained gap if no reasoning accompanies it.
 

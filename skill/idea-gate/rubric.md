@@ -157,7 +157,7 @@ confirms or overrides it (DEC-001, DEC-010). Write the recommendation as
 
 | Value | Meaning |
 |-------|--------|
-| `not_a_project` | Work that fits within a department's line responsibility or an existing supplier contract, or regular development or maintenance work with a small team, limited budget, and low risk. This holds even when the work involves preparation, planning, and realisation. |
+| `not_a_project` | Work that fits within a department's line responsibility or an existing supplier contract, or regular development or maintenance work with a small team, limited budget, and low risk. This holds even when the work involves preparation, planning, and realisation. Also covers an intent without a defined start, end, and deliverables. |
 | `normal_project` | The submission describes a bounded initiative, but no primary indicator reaches portfolio level. |
 | `portfolio_project` | Strategic contribution combined with high complexity or high risk. |
 
@@ -172,6 +172,9 @@ even when such work involves preparation, planning, and realisation.
 An initiative with a defined start, end, and deliverables is still
 `not_a_project` if it fits the patterns above.
 
+An intent without a defined start, end, and deliverables is also
+`not_a_project`.
+
 ### Criterion: `departments`
 
 Note the number of departments named in the `departments_involved` field.
@@ -183,6 +186,13 @@ determine portfolio level.
 Rate as portfolio-level when the idea addresses multiple objectives across
 groups, or when a single objective is central to the organisation's current
 strategic direction.
+
+**On v9:** The per-group entries are all `not_stated` (see
+[Strategic contribution](#strategic-contribution)); nothing is inferred from
+them. The criterion itself is still judged from strategic aims stated anywhere
+in the document — for example, revenue growth targets or strategic themes the
+submitter names. The `not_stated` entries apply to the per-group breakdown
+only, not to this classification criterion.
 
 ### Criterion: `complexity` (primary)
 

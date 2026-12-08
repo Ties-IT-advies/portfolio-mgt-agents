@@ -35,7 +35,8 @@ below. This rating applies when:
 
 - the answer is empty,
 - the answer is a placeholder ("TBD", "nader te bepalen", "n.v.t." without
-  further explanation),
+  further explanation), unless a field rule accepts it (e.g. project manager
+  listed as TBD),
 - the answer is a copy of the guidance text itself (the reader script strips
   recognised guidance strings; check the extracted answer, not the raw cell),
 - or the answer is so vague that no real information is conveyed.
@@ -44,8 +45,8 @@ below. This rating applies when:
 
 ## Field rules
 
-These rules apply per field and take precedence over the general rating
-guidance above.
+These rules apply per field and take precedence over all other sections in
+this rubric, including the general rating guidance and the uncertainty rule.
 
 **Sponsor:** A role or function is sufficient. Names are normally given but
 may be removed by anonymization.
@@ -101,7 +102,9 @@ Rate `insufficient` when the answer has one of these patterns:
 - empty or placeholder text ("TBD", "nader te bepalen")
 - uncertainty stated without an estimate ("costs are still unknown")
 - an estimate or range given without any explanation of why it is uncertain
-  or when it will be resolved
+  or when it will be resolved — unless a field rule accepts a partial estimate
+  for that field (for Costs, a bare estimate is `sufficient`; for Budget, a
+  bare estimate is at least `point_of_attention`)
 
 A number without context is an unexplained gap if no reasoning accompanies it.
 

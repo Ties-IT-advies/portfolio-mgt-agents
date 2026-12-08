@@ -71,16 +71,25 @@ def _compare(assessment: dict, verdict: dict, field_ids: list[str]) -> dict:
     }
 
 
-def _run_case(case_dir: Path, out_dir: Path, runner, extractor) -> dict:
+def _error_category(error_str: str) -> str:
+    if "file(s) not written" in error_str:
+        return "files not written"
+    if "timed out" in error_str:
+        return "run timed out"
+    return "run failed"
+
+
+def _run_case(
+    case_dir: Path, version: str, field_ids: list[str], verdict: dict,
+    out_dir: Path, runner,
+) -> dict:
     case_name = case_dir.name
     case_out = out_dir / case_name
     case_out.mkdir(parents=True, exist_ok=True)
     try:
-        version = _detect_version(extractor, case_dir / "idea.docx")
-        field_ids = _body_field_ids(version)
-        verdict = _verdict_loader.load_verdict(case_dir / "verdict.yaml", field_ids)
+        effective_runner = runner if runner is not None else _run_eval_mod.make_calibrate_runner(case_dir)
         results = _run_eval_mod.run_eval(
-            [case_dir / "idea.docx"], 1, runner=runner, out_dir=case_out
+            [case_dir / "idea.docx"], 1, runner=effective_runner, out_dir=case_out
         )
         r = results[0]
         if r.get("error"):
@@ -110,7 +119,7 @@ def _report(case_results: list[dict]) -> int:
 
     for r in case_results:
         if r.get("error"):
-            print(f"{r['case']}: ERROR — {r['error']}")
+            print(f"{r['case']}: ERROR — {_error_category(r['error'])}")
             continue
 
         pct = r["field_agreement"] * 100
@@ -158,11 +167,29 @@ def run_calibration(
     runner=None,
     extractor=None,
 ) -> list[dict]:
-    """Run calibration on all cases; return case result dicts."""
+    """Run calibration on all cases; return case result dicts.
+
+    Raises ValueError (before any model run) if any verdict.yaml fails validation.
+    """
     if extractor is None:
         extractor = _extract_idea.extract
     cases = _load_cases(calibration_dir)
-    return [_run_case(c, out_dir, runner, extractor) for c in cases]
+
+    verdict_errors = []
+    case_data = []
+    for case_dir in cases:
+        try:
+            version = _detect_version(extractor, case_dir / "idea.docx")
+            field_ids = _body_field_ids(version)
+            verdict = _verdict_loader.load_verdict(case_dir / "verdict.yaml", field_ids)
+            case_data.append((case_dir, version, field_ids, verdict))
+        except Exception as exc:
+            verdict_errors.append(f"{case_dir.name}: {exc}")
+
+    if verdict_errors:
+        raise ValueError("\n".join(verdict_errors))
+
+    return [_run_case(c, v, f, verdict, out_dir, runner) for c, v, f, verdict in case_data]
 
 
 def main() -> int:
@@ -176,7 +203,12 @@ def main() -> int:
     )
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    case_results = run_calibration(calibration_dir, out_dir)
+    try:
+        case_results = run_calibration(calibration_dir, out_dir)
+    except ValueError as exc:
+        for line in str(exc).splitlines():
+            print(line, file=sys.stderr)
+        return 1
     (out_dir / "calibration-report.json").write_text(
         json.dumps(case_results, indent=2, ensure_ascii=False), encoding="utf-8"
     )

@@ -34,7 +34,7 @@ _eval_reporter = _load_module("eval_reporter", "eval_reporter.py")
 _eval_v9 = _load_module("eval_v9", "eval_v9.py")
 
 
-def _run_claude(fixture_path: Path, model: str) -> tuple:
+def _run_claude(fixture_path: Path, model: str, extra_dirs: list[Path] | None = None) -> tuple:
     """Call claude headless on fixture_path; return (assessment, answers, usage)."""
     stem = fixture_path.stem
     assessment_path = fixture_path.parent / f"{stem}.assessment.json"
@@ -45,7 +45,7 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
     advice_path.unlink(missing_ok=True)
     try:
         result = subprocess.run(
-            _eval_runner.build_claude_command(fixture_path, model),
+            _eval_runner.build_claude_command(fixture_path, model, extra_dirs),
             capture_output=True,
             text=True,
             stdin=subprocess.DEVNULL,
@@ -76,6 +76,13 @@ def _run_claude(fixture_path: Path, model: str) -> tuple:
 
 def default_runner(fixture_path: Path) -> tuple:
     return _run_claude(fixture_path, _eval_runner.DEFAULT_MODEL)
+
+
+def make_calibrate_runner(case_dir: Path, model: str | None = None):
+    """Return a runner that adds --add-dir case_dir so claude can write there."""
+    if model is None:
+        model = _eval_runner.DEFAULT_MODEL
+    return lambda path: _run_claude(path, model, extra_dirs=[case_dir])
 
 
 def _run_one(fixture_path: Path, run_index: int, out_dir: Path, runner) -> dict:

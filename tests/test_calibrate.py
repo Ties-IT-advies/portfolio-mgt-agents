@@ -178,7 +178,7 @@ def test_exit_code_nonzero_insuff_to_suff_above_threshold(tmp_path, capsys):
     assert code == 1
 
 
-def test_verdict_load_error_recorded_as_case_error(tmp_path):
+def test_verdict_load_error_raises_before_any_run(tmp_path):
     cal_dir = tmp_path / "calibration"
     cal_dir.mkdir()
     case_dir = cal_dir / "case-bad"
@@ -190,15 +190,44 @@ def test_verdict_load_error_recorded_as_case_error(tmp_path):
     out_dir = tmp_path / "runs"
     out_dir.mkdir()
 
-    results = _mod.run_calibration(
-        cal_dir, out_dir,
-        runner=lambda _: _v9_pair(),
-        extractor=lambda _: _v9_answers(),
-    )
+    runner_calls = []
 
-    assert len(results) == 1
-    assert results[0]["error"] is not None
-    assert "classification" in results[0]["error"]
+    with pytest.raises(ValueError) as exc_info:
+        _mod.run_calibration(
+            cal_dir, out_dir,
+            runner=lambda _: (runner_calls.append(1), _v9_pair())[1],
+            extractor=lambda _: _v9_answers(),
+        )
+
+    assert "classification" in str(exc_info.value)
+    assert len(runner_calls) == 0
+
+
+def test_runner_not_called_when_one_verdict_invalid_in_multi_case(tmp_path):
+    """When case-02 verdict is bad, the runner must not run for case-01 either."""
+    cal_dir = tmp_path / "calibration"
+    cal_dir.mkdir()
+    suff = {fid: "sufficient" for fid in _V9_BODY}
+    _make_case(cal_dir, "case-01", suff)
+    case_bad = cal_dir / "case-02"
+    case_bad.mkdir()
+    (case_bad / "idea.docx").touch()
+    (case_bad / "verdict.yaml").write_text(
+        yaml.dump({"fields": suff}), encoding="utf-8"
+    )
+    out_dir = tmp_path / "runs"
+    out_dir.mkdir()
+
+    runner_calls = []
+
+    with pytest.raises(ValueError):
+        _mod.run_calibration(
+            cal_dir, out_dir,
+            runner=lambda _: (runner_calls.append(1), _v9_pair())[1],
+            extractor=lambda _: _v9_answers(),
+        )
+
+    assert len(runner_calls) == 0
 
 
 def test_multiple_cases_independent(tmp_path):

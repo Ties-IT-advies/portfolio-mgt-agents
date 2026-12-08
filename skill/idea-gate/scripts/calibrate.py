@@ -69,6 +69,9 @@ def _run_case(
             [case_dir / "idea.docx"], 1, runner=effective_runner, out_dir=case_out
         )
         r = results[0]
+        proposals_src = case_dir / "idea.proposals.json"
+        if proposals_src.exists():
+            (case_out / "idea.proposals.json").write_bytes(proposals_src.read_bytes())
         if r.get("error"):
             return {"case": case_name, "error": r["error"]}
         cmp = _compare(r["assessment"], verdict, field_ids)
@@ -113,10 +116,19 @@ def main() -> int:
     configure_utf8_streams()
 
     calibration_dir = _local_config.calibration_dir()
-    out_dir = (
-        _local_config.calibration_runs_dir()
-        / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    )
+    runs_dir = _local_config.calibration_runs_dir()
+
+    if "--acceptance" in sys.argv[1:]:
+        _acceptance = _load_module("calibrate_acceptance", "calibrate_acceptance.py")
+        _acceptance_report = _load_module("calibrate_acceptance_report", "calibrate_acceptance_report.py")
+        try:
+            results = _acceptance.run_acceptance(calibration_dir, runs_dir)
+        except Exception as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        return _acceptance_report.report_acceptance(results)
+
+    out_dir = runs_dir / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     try:

@@ -4,8 +4,9 @@ Each local calibration case lives in `<config dir>/calibration/<case-name>/` and
 
 ```
 <case-name>/
-  idea.docx      # anonymized project idea
-  verdict.yaml   # Portfolio Manager's original assessment
+  idea.docx             # anonymized project idea
+  verdict.yaml          # Portfolio Manager's original assessment
+  reviewed-final.docx   # (optional) PM's copy after accepting/rejecting proposals in Word
 ```
 
 Outputs are written to `<config dir>/calibration-runs/<timestamp>/` — never inside the repo.
@@ -53,9 +54,37 @@ A missing or unknown field id is a validation error. A field whose row is absent
 | `classification` key absent | `'classification' key is required` |
 | Invalid classification | `'classification' has invalid value '<value>'; expected one of: not_a_project, normal_project, portfolio_project` |
 
+## `reviewed-final.docx`
+
+After running `./calibrate` for a case, `idea.reviewed.docx` is written to the case directory
+with all proposals shown as tracked changes. Open it in Word, accept or reject each proposal,
+and save the result — with no tracked changes remaining — as `reviewed-final.docx` in the same
+case directory.
+
+`./calibrate --acceptance` reads `reviewed-final.docx` and the matching `proposals.json` from
+`calibration-runs/` (the most recent run whose timestamp is not later than `reviewed-final.docx`'s
+modification time, so the run the PM actually reviewed is used even if `./calibrate` has been run
+again since). Cases where all runs are newer than `reviewed-final.docx` are listed as pending.
+
+For each proposal the outcome is:
+
+| Outcome | Condition |
+|---------|-----------|
+| **accepted** | `replacement` is present in the field and (`original` is absent **or** `original` is a substring of `replacement`) |
+| **rejected** | `original` is still present in the field |
+| **edited** | neither `replacement` nor `original` is present (PM changed the text differently) |
+
+`edited` counts as not accepted.
+
 ## Exit codes
 
 `./calibrate` exits non-zero when:
 
 - Total field agreement < 80% across all cases, **or**
 - Any field rated `insufficient` by the Portfolio Manager is rated `sufficient` by the system.
+
+`./calibrate --acceptance` exits non-zero when:
+
+- Total acceptance rate < 70% across all reviewed cases.
+
+Cases without `reviewed-final.docx` are listed as pending and do not affect the exit code.

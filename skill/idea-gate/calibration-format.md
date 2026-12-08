@@ -56,19 +56,21 @@ A missing or unknown field id is a validation error. A field whose row is absent
 
 ## `reviewed-final.docx`
 
-After running `./calibrate` for a case, `idea.proposals.json` is written alongside `idea.docx` in
-the case directory. Use `write_tracked_docx.py` to produce a `.reviewed.docx` with tracked changes,
-then open it in Word to accept or reject each proposal. Save the result — with no tracked changes
-remaining — as `reviewed-final.docx` in the same case directory.
+After running `./calibrate` for a case, `idea.reviewed.docx` is written to the case directory
+with all proposals shown as tracked changes. Open it in Word, accept or reject each proposal,
+and save the result — with no tracked changes remaining — as `reviewed-final.docx` in the same
+case directory.
 
-`./calibrate --acceptance` reads `reviewed-final.docx` and the case's latest `proposals.json` from
-`calibration-runs/` to measure how many proposals the Portfolio Manager accepted.
+`./calibrate --acceptance` reads `reviewed-final.docx` and the matching `proposals.json` from
+`calibration-runs/` (the most recent run whose timestamp is not later than `reviewed-final.docx`'s
+modification time, so the run the PM actually reviewed is used even if `./calibrate` has been run
+again since). Cases where all runs are newer than `reviewed-final.docx` are listed as pending.
 
 For each proposal the outcome is:
 
 | Outcome | Condition |
 |---------|-----------|
-| **accepted** | `replacement` is present in the field and `original` is not |
+| **accepted** | `replacement` is present in the field and (`original` is absent **or** `original` is a substring of `replacement`) |
 | **rejected** | `original` is still present in the field |
 | **edited** | neither `replacement` nor `original` is present (PM changed the text differently) |
 

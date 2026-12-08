@@ -6,28 +6,52 @@ each proposal as accepted, rejected, or edited.
 """
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 _ACCEPTANCE_THRESHOLD = 0.70
 
 
-def _find_latest_proposals(runs_dir: Path, case_name: str) -> Path | None:
-    """Return the most recent proposals.json for this case in calibration-runs/."""
+def _find_latest_proposals(
+    runs_dir: Path, case_name: str, before_ts: float
+) -> tuple[str, Path | None]:
+    """Return the newest proposals.json whose run timestamp is not later than before_ts.
+
+    Returns (status, path):
+      'ok'              — found a qualifying path
+      'no_proposals'    — no run directories with proposals for this case
+      'no_matching_run' — runs exist but all are newer than before_ts
+    """
     if not runs_dir.exists():
-        return None
+        return "no_proposals", None
+    any_run_found = False
     for run_dir in sorted(runs_dir.iterdir(), reverse=True):
         if not run_dir.is_dir():
             continue
+        try:
+            run_ts = (
+                datetime.strptime(run_dir.name, "%Y%m%dT%H%M%SZ")
+                .replace(tzinfo=timezone.utc)
+                .timestamp()
+            )
+        except ValueError:
+            continue
         candidate = run_dir / case_name / "idea.proposals.json"
-        if candidate.exists():
-            return candidate
-    return None
+        if not candidate.exists():
+            continue
+        any_run_found = True
+        if run_ts > before_ts:
+            continue
+        return "ok", candidate
+    if any_run_found:
+        return "no_matching_run", None
+    return "no_proposals", None
 
 
 def classify_proposal(proposal: dict, field_text: dict) -> str:
     """Return 'accepted', 'rejected', or 'edited' for one proposal.
 
-    accepted: replacement present AND original absent in the field
+    accepted: replacement present AND (original absent OR original is a substring of replacement)
     rejected: original still present in the field
     edited:   PM modified the text in some other way
     """
@@ -35,7 +59,7 @@ def classify_proposal(proposal: dict, field_text: dict) -> str:
     text = field_text.get(fid, "")
     original = proposal["original"]
     replacement = proposal["replacement"]
-    if replacement in text and original not in text:
+    if replacement in text and (original not in text or original in replacement):
         return "accepted"
     if original in text:
         return "rejected"
@@ -49,9 +73,10 @@ def _check_case(case_dir: Path, runs_dir: Path, extractor) -> dict:
     if not reviewed_path.exists():
         return {"case": case_name, "status": "pending"}
 
-    proposals_path = _find_latest_proposals(runs_dir, case_name)
+    reviewed_mtime = reviewed_path.stat().st_mtime
+    status, proposals_path = _find_latest_proposals(runs_dir, case_name, reviewed_mtime)
     if proposals_path is None:
-        return {"case": case_name, "status": "no_proposals"}
+        return {"case": case_name, "status": status}
 
     with proposals_path.open(encoding="utf-8") as fh:
         proposals_data = json.load(fh)

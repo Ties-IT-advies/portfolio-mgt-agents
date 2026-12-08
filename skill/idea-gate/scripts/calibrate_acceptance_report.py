@@ -18,6 +18,11 @@ def report_acceptance(case_results: list[dict]) -> int:
             print(f"{r['case']}: pending (no reviewed-final.docx)")
         elif status == "no_proposals":
             print(f"{r['case']}: pending (no proposals.json in calibration-runs)")
+        elif status == "no_matching_run":
+            print(
+                f"{r['case']}: pending"
+                " (no matching run — all runs are newer than reviewed-final.docx)"
+            )
         else:
             accepted = r["accepted"]
             rejected = r["rejected"]

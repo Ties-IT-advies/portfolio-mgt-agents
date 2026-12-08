@@ -1,7 +1,9 @@
 """Tests for calibrate_acceptance.py — no model calls; synthetic reviewed-final docs."""
 import importlib.util
 import json
+import os
 import sys
+from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
 
@@ -68,6 +70,11 @@ def _make_proposals_file(tmp_dir: Path, proposals: list[dict]) -> None:
     )
 
 
+def _set_mtime(path: Path, dt: datetime) -> None:
+    ts = dt.timestamp()
+    os.utime(path, (ts, ts))
+
+
 # ---------------------------------------------------------------------------
 # Unit tests: classify_proposal
 # ---------------------------------------------------------------------------
@@ -91,6 +98,22 @@ def test_classify_rejected_when_both_present():
     # Both present means original survived (rejected, not fully accepted)
     proposal = {"field": "background", "original": "old", "replacement": "new"}
     assert classify_proposal(proposal, {"background": "old and new text"}) == "rejected"
+
+
+def test_classify_accepted_extension():
+    # Extended rewrite: replacement contains the original as a prefix.
+    # After PM accepts in Word, text = replacement; original is a substring of replacement,
+    # so the old containment check would wrongly return 'rejected'.
+    proposal = {"field": "background", "original": "A", "replacement": "A, measured by B"}
+    assert classify_proposal(proposal, {"background": "A, measured by B"}) == "accepted"
+
+
+def test_classify_rejected_shortening():
+    # Shortened rewrite: replacement is a prefix of original.
+    # After PM rejects in Word, text = original; replacement is a substring of original,
+    # but original is present so the result must be 'rejected'.
+    proposal = {"field": "background", "original": "A because B", "replacement": "A"}
+    assert classify_proposal(proposal, {"background": "A because B"}) == "rejected"
 
 
 # ---------------------------------------------------------------------------
@@ -211,6 +234,62 @@ def test_counts_all_rejected(tmp_path):
     assert results[0]["accepted"] == 0
 
 
+def test_selects_run_before_mtime_not_after(tmp_path):
+    """Picks the newest run not newer than reviewed-final.docx; ignores runs after mtime."""
+    proposal_old = {
+        "id": "bg-1", "field": "background",
+        "original": "before", "replacement": "after",
+    }
+    proposal_new = {
+        "id": "bg-1", "field": "background",
+        "original": "before", "replacement": "completely different",
+    }
+    cal_dir = tmp_path / "calibration"
+    (cal_dir / "case-01").mkdir(parents=True)
+    (cal_dir / "case-01" / "idea.docx").touch()
+    reviewed = cal_dir / "case-01" / "reviewed-final.docx"
+    reviewed.touch()
+    # PM saved reviewed-final.docx on 2026-11-15
+    _set_mtime(reviewed, datetime(2026, 11, 15, 0, 0, 0, tzinfo=timezone.utc))
+
+    runs_dir = tmp_path / "calibration-runs"
+    # Run the PM reviewed (2026-11-01, before mtime)
+    _make_proposals_file(runs_dir / "20261101T000000Z" / "case-01", [proposal_old])
+    # Run added after PM reviewed (2026-12-01, after mtime) — must be ignored
+    _make_proposals_file(runs_dir / "20261201T000000Z" / "case-01", [proposal_new])
+
+    results = run_acceptance(
+        cal_dir, runs_dir,
+        extractor=_fake_extractor({"background": "after text"}),
+    )
+
+    # Must use 20261101 run: original="before" absent, replacement="after" present → accepted
+    assert results[0]["status"] == "ok"
+    assert results[0]["accepted"] == 1
+
+
+def test_no_matching_run_status_when_all_runs_newer(tmp_path):
+    """When every run is newer than reviewed-final.docx, status is no_matching_run."""
+    proposal = {"id": "bg-1", "field": "background", "original": "old", "replacement": "new"}
+    cal_dir = tmp_path / "calibration"
+    (cal_dir / "case-01").mkdir(parents=True)
+    (cal_dir / "case-01" / "idea.docx").touch()
+    reviewed = cal_dir / "case-01" / "reviewed-final.docx"
+    reviewed.touch()
+    # reviewed-final saved before the only run exists
+    _set_mtime(reviewed, datetime(2026, 11, 1, 0, 0, 0, tzinfo=timezone.utc))
+
+    runs_dir = tmp_path / "calibration-runs"
+    _make_proposals_file(runs_dir / "20261201T000000Z" / "case-01", [proposal])
+
+    results = run_acceptance(
+        cal_dir, runs_dir,
+        extractor=_fake_extractor({"background": "new"}),
+    )
+
+    assert results[0]["status"] == "no_matching_run"
+
+
 # ---------------------------------------------------------------------------
 # report_acceptance: exit codes
 # ---------------------------------------------------------------------------
@@ -244,3 +323,11 @@ def test_report_edited_counts_as_not_accepted(capsys):
     out = capsys.readouterr().out
     assert code == 1
     assert "edited=2" in out
+
+
+def test_report_no_matching_run_does_not_affect_exit_code(capsys):
+    results = [{"case": "case-01", "status": "no_matching_run"}]
+    code = report_acceptance(results)
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "pending" in out

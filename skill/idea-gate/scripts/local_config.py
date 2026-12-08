@@ -1,6 +1,7 @@
 """Resolves the local config folder and standard paths within it."""
 from __future__ import annotations
 
+import argparse
 import os
 from pathlib import Path
 from typing import Optional
@@ -46,3 +47,20 @@ def investment_threshold_eur() -> Optional[int]:
     if isinstance(threshold, (int, float)) and threshold > 0:
         return int(threshold)
     return None
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Local config CLI")
+    parser.add_argument(
+        "--investment-threshold",
+        action="store_true",
+        help="Print the configured investment threshold in EUR, or 'none'.",
+    )
+    args = parser.parse_args()
+    if args.investment_threshold:
+        threshold = investment_threshold_eur()
+        print(threshold if threshold is not None else "none")
+
+
+if __name__ == "__main__":
+    main()

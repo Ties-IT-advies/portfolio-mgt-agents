@@ -157,11 +157,12 @@ for the detected version).
 submitter wrote — do not add facts. The no-invented-facts rule applies.
 
 **Writing `classification`:** Follow the Classification section in
-`skill/idea-gate/rubric.md`. For the `investment` criterion, call
-`local_config.investment_threshold_eur()` to retrieve the configured
-threshold. If a threshold is set, state whether the submitted cost estimate
-is above or below it. If none is configured, state so explicitly in the
-`finding`.
+`skill/idea-gate/rubric.md`. For the `investment` criterion, run
+`python skill/idea-gate/scripts/local_config.py --investment-threshold`
+to retrieve the configured threshold. The command prints the threshold as
+an integer, or `none` when unset or the config file is absent. If a threshold
+is set, state whether the submitted cost estimate is above or below it. If
+none is configured, state so explicitly in the `finding`.
 
 **Writing `strategic_contribution`:** Follow the Strategic contribution
 section in `skill/idea-gate/rubric.md`. Groups must appear in

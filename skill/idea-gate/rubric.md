@@ -14,8 +14,17 @@ A project idea does not need to be complete. A field is `sufficient` when the
 submitter has visibly put significant thought into it. Further investigation in
 the definition and design phases is expected and is not a shortcoming.
 
-A field is judged on the **whole document**: information given elsewhere counts
-for the field being rated.
+A field is rated on what is written **in that field**. Information that appears
+only elsewhere does not make a field `sufficient`; mention in the `reason`
+where it was found. Answers belong in the field where they are asked — Board
+members must not have to piece the idea together from other fields.
+
+Example: people involved described only as "see the suppliers and colleagues
+mentioned earlier" → `insufficient`.
+
+This principle applies to **field ratings only**. The `strategic_contribution`
+classification criterion on v9 still reads strategic aims stated anywhere in
+the document — see *Criterion: `strategic_contribution`* under Classification.
 
 ### `sufficient`
 
@@ -163,17 +172,24 @@ confirms or overrides it (DEC-001, DEC-010). Write the recommendation as
 
 ### Criterion: `change`
 
-Apply as a gate first. If the idea describes work within a department's line
-responsibility, an existing supplier contract, or regular development or
-maintenance work with a small team, limited budget, and low risk,
-`not_a_project` is appropriate regardless of the other indicators. This holds
-even when such work involves preparation, planning, and realisation.
+Apply as a gate first. The decisive factor is whether the work falls under an
+**existing line responsibility** or an **existing (supplier) contract** —
+small size alone is not decisive. Regular development or maintenance work with
+a small team, limited budget, and low risk also qualifies.
 
 An initiative with a defined start, end, and deliverables is still
 `not_a_project` if it fits the patterns above.
 
 An intent without a defined start, end, and deliverables is also
 `not_a_project`.
+
+If the document indicates that the work falls under an existing line
+responsibility or contract, recommend `not_a_project`. If it is plausible but
+cannot be determined from the document, recommend the level the other criteria
+give, and state explicitly in the `change` finding that the Portfolio Manager
+should check whether this falls under an existing line responsibility or
+contract — that determination depends on the organisation and cannot always be
+read from the document.
 
 ### Criterion: `departments`
 
@@ -214,6 +230,11 @@ threshold is configured, compare the submitted cost estimate to it and state
 whether it is above or below. If no threshold is configured, state so
 explicitly — do not infer a default.
 
+An investment above the configured threshold counts towards `portfolio_project`
+only when the idea also involves high risk, several departments working
+together, and significant resources (people, time, budget). On its own, or
+with only one of these, it does not change the recommendation.
+
 ### Unclear scope
 
 When the end goal or current state has to be determined internally, recommend
@@ -227,7 +248,8 @@ If `change` criterion shows the submission is not a project → `not_a_project`.
 
 If `strategic_contribution` is portfolio-level and at least one of `complexity`
 or `risk` is portfolio-level → `portfolio_project`. Investment above the
-configured threshold strengthens the case but is not decisive alone.
+configured threshold, combined with high risk, cross-department scope, and
+significant resources, strengthens the case but is not decisive alone.
 
 Otherwise → `normal_project`.
 

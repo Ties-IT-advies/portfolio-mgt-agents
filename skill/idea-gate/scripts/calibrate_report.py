@@ -31,7 +31,7 @@ def _report(case_results: list[dict]) -> int:
         missing_ev = r.get("criteria_missing_evidence", [])
         ev_flag = "✓" if not missing_ev else f"✗ missing: {', '.join(missing_ev)}"
         print(
-            f"\n{r['case']} (v{r.get('version', '?')}):  "
+            f"\n{r['case']} ({r.get('version', '?')}):  "
             f"field agreement {pct:.0f}%  |  "
             f"insufficient→sufficient {i2s}  |  "
             f"classification {cls_flag} ({r['verdict_classification']} vs {r['system_classification']})  |  "

@@ -168,3 +168,26 @@ def test_total_usage_sums_cost():
     ]
     total = _mod.total_usage(usages)
     assert abs(total["total_cost_usd"] - 0.003) < 1e-9
+
+
+def test_default_run_timeout():
+    assert _mod.DEFAULT_RUN_TIMEOUT_S == 1200
+
+
+def test_get_run_timeout_returns_default_when_env_absent(monkeypatch):
+    monkeypatch.delenv("PMA_RUN_TIMEOUT_S", raising=False)
+    assert _mod.get_run_timeout() == 1200
+
+
+def test_get_run_timeout_returns_override_from_env(monkeypatch):
+    monkeypatch.setenv("PMA_RUN_TIMEOUT_S", "900")
+    assert _mod.get_run_timeout() == 900
+
+
+def test_get_run_timeout_invalid_env_falls_back_with_warning(monkeypatch, capsys):
+    monkeypatch.setenv("PMA_RUN_TIMEOUT_S", "not-a-number")
+    result = _mod.get_run_timeout()
+    assert result == 1200
+    err = capsys.readouterr().err
+    assert "PMA_RUN_TIMEOUT_S" in err
+    assert "1200" in err

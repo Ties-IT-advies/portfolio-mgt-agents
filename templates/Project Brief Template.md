@@ -2,257 +2,154 @@
 
 **Primary Roles:** Project Sponsor, Business Owner, Senior User, Portfolio Manager  
 **Phase:** Definition Gate (Pre-Submission)  
-**Purpose:** Detailed business and technical brief for portfolio board approval of project scope and approach
+**Purpose:** Detailed brief for portfolio board approval of project scope, approach and business case
 
 ---
 
-### Header Information
+## Header
 
-- **Project Name**: _______________________
-- **Project Sponsor (Opdrachtgever)**: _______________________
-- **Delegated Sponsor** (if applicable): _______________________
-- **Document Date**: _______________________
-- **Version**: _______________________
-- **Status**: [ ] Draft [ ] Ready for Review [ ] Submitted
-
----
-
-### Project Definition
-
-**Background & Business Context**
-- [ ] Background clearly explained
-- [ ] Business rationale compelling
-- [ ] Urgency/priority justified
-
-Background:
-_________________________________________________________________
-_________________________________________________________________
-
-**Project Objective**
-- [ ] Objective is clear, specific, and measurable
-- [ ] Success criteria defined quantitatively
-- [ ] Success will be measured objectively
-
-Project Objective — What is the project meant to accomplish?
-_________________________________________________________________
-
-**Desired Result / Deliverables**
-- [ ] Main deliverables identified
-- [ ] Deliverables are tangible and measurable
-- [ ] End state defined clearly
-
-What results/deliverables must the project produce?
-_________________________________________________________________
+| Field | Value |
+|---|---|
+| **Prepared by (name and role)** *(Opgemaakt door — Naam en functie)* | |
+| **Date** *(Datum)* | |
+| **Status** *(Status)* | |
 
 ---
 
-### Scope & Boundaries
+## Project Definition *(Project Definitie)*
 
-**Scope (What IS Included)**
-- [ ] In-scope items clearly listed
-- [ ] Scope boundaries are explicit
-- [ ] Scope is realistic and bounded
+### Project Sponsor *(Opdrachtgever)*
 
-What is IN scope for this project?
-_________________________________________________________________
-
-**Exclusions & Out-of-Scope**
-- [ ] Out-of-scope items explicitly identified
-- [ ] Rationale for exclusions documented
-- [ ] Out-of-scope needs acknowledged for future
-
-What is OUT of scope? Why?
-_________________________________________________________________
-
-**Assumptions & Dependencies**
-- [ ] Key assumptions documented and validated
-- [ ] Dependencies on other projects/systems identified
-- [ ] External dependencies flagged
-- [ ] Assumptions realistic and achievable
-
-Key Assumptions:
-- _________________________________________________________________
-- _________________________________________________________________
-
-Dependencies on other systems/projects:
-- _________________________________________________________________
+Who is the (intended) project sponsor and ultimately responsible for this project?
 
 ---
 
-### Business Case (Detailed)
+### Delegated Project Sponsor *(Gedelegeerd opdrachtgever)*
 
-**Business Case Category** (Check primary drivers)
-- [ ] Improve Customer Experience
-- [ ] Operational Efficiency
-- [ ] Innovation
-- [ ] Continuity / Risk Mitigation
-- [ ] Compliance / Regulatory
-- [ ] Other: _______________________
-
-**Benefits**
-- [ ] Benefits clearly articulated
-- [ ] Benefits are measurable and quantified
-- [ ] Success metrics defined
-- [ ] Benefit owner(s) assigned
-
-What benefits will this project deliver?
-_________________________________________________________________
-
-How will benefits be measured?
-_________________________________________________________________
-
-**Alternatives Considered**
-- [ ] At least 2-3 alternatives evaluated
-- [ ] Pros/cons of each documented
-- [ ] Selected approach justified
-
-Alternatives considered:
-1. _________________________ → Why not selected: _______________________
-2. _________________________ → Why not selected: _______________________
-3. Selected Approach: _________________________ → Rationale: _______________________
-
-**Costs & Investment**
-- [ ] Realization costs identified
-- [ ] Maintenance/operational costs estimated
-- [ ] License/subscription costs (if applicable)
-- [ ] External partner costs (if applicable)
-- [ ] Total cost of ownership understood
-
-Realization Costs: € _____________________
-Maintenance/Operational Costs (annual): € _____________________
-License/Subscription Costs: € _____________________
-External Partner/Implementation Costs: € _____________________
-**Total Estimated Investment: € _____________________**
-
-**Return on Investment / Payback**
-- [ ] ROI calculated or benefit/cost ratio determined
-- [ ] Payback period identified
-- [ ] Financial assumptions documented
-
-Payback Period: _____ months/years  
-Expected ROI: _____ %
+If already known: who covers the Project Sponsor when unavailable?
 
 ---
 
-### Project Organization & Governance
+### Background *(Achtergrond)*
 
-**Users & Stakeholders**
-- [ ] Primary users/beneficiaries identified
-- [ ] Business domains involved specified
-- [ ] Key stakeholder representatives named
-- [ ] Stakeholder communication plan sketched
-
-Who will use the project deliverables?
-_________________________________________________________________
-
-Which business domains are involved?
-_________________________________________________________________
-
-**Project Team & Resources** (Known or Planned)
-- [ ] Project Manager: _______________________
-- [ ] Senior User: _______________________
-- [ ] Senior Supplier/Lead Vendor: _______________________
-- [ ] Required skills/expertise identified
-- [ ] Resource gaps acknowledged
-
-Required expertise:
-_________________________________________________________________
-
-**Timeline & Milestones**
-- [ ] Project start date identified
-- [ ] Estimated project duration realistic
-- [ ] Major milestones defined with target dates
-- [ ] Confidence level in timeline assessed
-
-Proposed Start Date: _______________________
-Estimated Duration: _____ months
-Confidence: [ ] High [ ] Medium [ ] Low
-
-Key Milestones:
-- Definition Completion: _______________________
-- Design Approval: _______________________
-- Realization Start: _______________________
-- Go-Live: _______________________
+Describe the background and reason for the project.
 
 ---
 
-### Risk & Issue Management
+### Objective *(Doelstelling)*
 
-**Preliminary Risk Assessment**
-- [ ] 4-5 key risks identified
-- [ ] Risk impact and probability assessed
-- [ ] Mitigation strategies outlined
-- [ ] Risk owner(s) assigned
-
-Key Risks:
-1. **Risk**: _________________________ | **Impact**: [ ] High [ ] Medium [ ] Low | **Mitigation**: _______________________
-2. **Risk**: _________________________ | **Impact**: [ ] High [ ] Medium [ ] Low | **Mitigation**: _______________________
-3. **Risk**: _________________________ | **Impact**: [ ] High [ ] Medium [ ] Low | **Mitigation**: _______________________
-
-**Known Constraints & Blockers**
-- [ ] Known constraints documented
-- [ ] Potential blockers identified
-- [ ] Mitigation/workaround plans sketched
-
-Known constraints or potential blockers:
-_________________________________________________________________
+What is the project objective? How will success be measured?
 
 ---
 
-### Project Approach
+### Desired Result *(Gewenst resultaat)*
 
-**Proposed Solution / Approach**
-- [ ] Solution approach clearly described
-- [ ] Key components identified
-- [ ] High-level architecture/design approach sketched
-- [ ] Build vs. Buy vs. Adapt decision made
-- [ ] Make vs. Partner decision made
-
-Describe the proposed solution and approach:
-_________________________________________________________________
-
-**Project Execution Approach**
-- [ ] Phasing approach defined (if multi-phase)
-- [ ] Execution method identified (waterfall, agile, hybrid)
-- [ ] Governance approach outlined
-- [ ] Change management approach sketched
-
-How will the project be executed (phasing, methodology, governance)?
-_________________________________________________________________
+What results and deliverables must the project produce, in outline?
 
 ---
 
-### Portfolio Board Decision
+### Scope, Boundaries and Exclusions *(Scope, afbakening en uitsluitingen)*
 
-**Completeness & Quality Check**
-- [ ] All sections completed
-- [ ] Brief is clear and professional
-- [ ] Business case compelling
-- [ ] Budget and timeline credible
-- [ ] Risks and assumptions documented
+What is the scope of the project, and what is acceptable to leave out?
 
-**Board Assessment**
-- [ ] Strategic fit clear
-- [ ] Business value justified
-- [ ] Risk acceptable
-- [ ] Resources realistically available
-- [ ] Timing appropriate
+---
 
-**Board Decision**
-- [ ] **APPROVED** — Ready for Design phase
-- [ ] **APPROVED WITH CONDITIONS** — Conditions: _____________________
-- [ ] **NEEDS REWORK** — Specify: _________________________________
-- [ ] **NOT APPROVED** — Reason: _________________________________
+### Assumptions & Prerequisites *(Uitgangspunten & Aannames)*
 
-**Approval Signatures**
-- [ ] Portfolio Owner: _______________________ Date: _______
-- [ ] Portfolio Manager: _______________________ Date: _______
-- [ ] Project Sponsor (Opdrachtgever): _______________________ Date: _______
-- [ ] Senior User Representative: _______________________ Date: _______
+What assumptions and prerequisites apply to the execution of the project?
 
-**Next Actions**
-- [ ] Assign Project Manager (if not assigned)
-- [ ] Schedule Design phase kick-off
-- [ ] Establish Steering Group
-- [ ] Communicate approval to stakeholders
-- [ ] Archive decision and rationale
+---
+
+### Dependencies *(Afhankelijkheden)*
+
+Dependencies on other systems or other projects.
+
+---
+
+### Open Decision Points *(Open beslispunten)*
+
+What decisions have not yet been made? Who makes them, and when? Which must be decided before the Portfolio Board's decision?
+
+---
+
+### Users & Stakeholders *(Gebruikers & betrokken partijen)*
+
+Who will use the project deliverables? Are there other parties involved? Which domains are involved in the project?
+
+---
+
+## Business Case *(Business Case)*
+
+### Contribution *(Bijdrage)*
+
+Indicate what the project will contribute to:
+
+- [ ] Customer Experience *(Verbeteren Klantenbeleving)*
+- [ ] Operational Efficiency *(Operationele Efficiëntie)*
+- [ ] Compliance *(Compliance)*
+- [ ] Continuity *(Continuïteit)*
+- [ ] Innovation *(Innovatie)*
+
+---
+
+### Alternatives *(Alternatieven)*
+
+What alternatives were considered, and why were they not chosen? Were other forms of delivery considered, such as leasing rather than buying or a pilot rather than direct rollout?
+
+---
+
+### Benefits *(Baten)*
+
+What benefits will the project deliver and how will they be measured? Are there any disadvantages?
+
+---
+
+### Timelines *(Tijdslijnen)*
+
+What is the intended timeline? What are the key milestones?
+
+---
+
+### Costs *(Kosten)*
+
+What costs are associated with the project? Cover internal capacity, project costs including realization costs, maintenance costs, and where applicable, licence costs. If budget has already been granted — for example for a pilot or an earlier phase — include this.
+
+---
+
+### Payback Period *(Terugverdientijd)*
+
+Within what time is the investment expected to be recovered?
+
+---
+
+### Risks & Mitigation *(Risico's & mitigatie)*
+
+What risks exist? What mitigation options are available? How will risks be managed during the project, and who is responsible?
+
+---
+
+## Project Description *(Project omschrijving)*
+
+### Proposed Solution *(Voorgestelde oplossing)*
+
+Describe the main components the project will deliver.
+
+---
+
+### Project Approach *(Project Aanpak)*
+
+Describe how the project will be executed: whether it adapts an existing element or acquires a new system, the phasing of execution, including transfer and project closure.
+
+---
+
+### Required Skills *(Benodigde vaardigheden)*
+
+What skills are needed for this project? Is it necessary to involve an external supplier?
+
+---
+
+### Team *(Team)*
+
+If already known: who is the Project Manager? Which subject-matter experts are involved? Can a single content owner be named, and if so, who? When did the kick-off with the project team at the start of the Definition Phase take place (mandatory)? Are the steering group meetings planned from this phase? The Project Sponsor and Project Manager are responsible for this.
+
+// Indiana-Docs 🤠 — template predated its own Word source by several revisions; this rebuild closes that gap.

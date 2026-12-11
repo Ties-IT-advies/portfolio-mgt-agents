@@ -303,6 +303,36 @@ The Board advice is a Markdown file (`.board-advice.md`), placed next to the inp
 
 ---
 
+## Entry 12
+
+**Decision ID:** DEC-012
+**Topic:** Concept Project Brief Template — Revision to Mirror Approved Word Template
+**Status:** Approved (2026-12-11)
+
+**Decision Made:**
+Rebuild `templates/Project Brief Template.md` to mirror the revised Word template field for field, in the same four sections and field order. Drop content with no counterpart in the Word template. Record the five changes and their reasons.
+
+**Options Considered:**
+- Keep the existing Markdown template unchanged — Denied (misaligns with the approved Word template; perpetuates a reviewer checklist format aimed at the wrong actor)
+- **Rebuild to mirror the revised Word template field for field — CHOSEN**
+
+**Rationale:**
+
+The Portfolio Manager approved a revision to the Word template after reviewing earlier submitted briefs. Five changes were made; each covers a governance check the Definition Gate makes:
+
+1. **Open decision points (new field, Project Definitie).** Lists decisions not yet made, who makes them, and which must be resolved before the Portfolio Board's decision. Addresses a gap where unresolved decisions reached the gate undocumented.
+2. **Alternatives — delivery form (Alternatieven, Business Case).** The prompt now explicitly asks whether other delivery forms were considered (e.g. leasing rather than buying, a pilot rather than direct rollout). Ensures the Board sees whether the team challenged its own approach.
+3. **Costs — already-granted budget (Kosten, Business Case).** The prompt now asks whether budget has already been granted (e.g. for a pilot or prior phase) and requires it to be included. Prevents understatement of total investment.
+4. **Project approach — close-out (Project Aanpak, Project omschrijving).** The phasing description now explicitly covers transfer and project closure. Aligns the brief with the full lifecycle the gate authorises.
+5. **Team — kick-off and steering group governance (Team, Project omschrijving).** The prompt now requires the kick-off date (mandatory at the start of the Definition Phase) and confirmation that steering group meetings are planned. Ensures governance is in place at gate, not deferred.
+
+**Additional notes:**
+- The Word template stays local; the Markdown mirrors it, following DEC-006.
+- Both the older brief template version (without Opdrachtgever as a named field) and the current revised version remain recognised by the Definition Gate assessment (Saga 2 design). No version tag is required in the Markdown template.
+- Content with no counterpart in the Word template — the Portfolio Board Decision section and the Risk & Issue Management standalone checklist — is dropped, following the precedent of DEC-006.
+
+---
+
 ## Open Items Carried Forward
 
 These are not yet decided and should be resolved before or during early development:

@@ -54,6 +54,7 @@ This version allowed phase skipping under specific documented scenarios and fram
 **Decision ID:** DEC-002
 **Topic:** Agent Architecture & Coordination
 **Status:** Approved (Release 1.0)
+**Amendment:** Entry 13 (DEC-013, proposed) replaces phase agents with role agents. The linear process and the guardrails below stay in force.
 
 **Decision Made:**
 Option C — Specialized Meta-Agent + Phase Agents (strictly linear process)
@@ -303,11 +304,42 @@ The Board advice is a Markdown file (`.board-advice.md`), placed next to the inp
 
 ---
 
+## Entry 13
+
+**Decision ID:** DEC-013
+**Topic:** Agents Organised by Role, Phase Knowledge in Skills
+**Status:** Proposed (2027-01-01). Merging the pull request that adds this entry approves it.
+
+**Decision Made:**
+Build one agent per organisational role instead of one agent per governance phase. What an agent needs to know about a phase or a document lives in skills that several roles can use. The Project Manager agent is the first role agent.
+
+**Options Considered:**
+- Keep one advisor agent per phase (DEC-002 REVISED, Option C) — Denied (six agents with largely the same instructions, while a project manager works across all phases)
+- Start a new repository for the role agents — Denied (loses the decision history, templates and working Idea gate, which the role agents reuse)
+- **One agent per role in this repository, with shared skills — CHOSEN**
+
+**Rationale:**
+- **Fewer, more capable agents.** A role agent supports a person through the whole lifecycle and picks the skill that fits the request.
+- **The phase work carries over.** The only phase advisor built so far, the Idea gate, is already a skill. The other advisor specifications become the assessment criteria that skills use.
+- **Clear boundaries.** The Project Manager agent helps write and pre-check a document. The gate skills assess a submitted document and are run by the Portfolio Manager.
+
+**What changes in earlier decisions:**
+- DEC-002 (REVISED): replaces "phase agents" as the unit of design. The strictly linear process, the backward loops and the orchestrator guardrails stay in force.
+- DEC-001 is unchanged: agents assess and advise, humans decide.
+- DEC-004 is unchanged: templates in this repo stay Markdown and English. An organisation's Word templates and strategy documents stay in its local config folder.
+
+**Implications:**
+- Role agents live in `agents/<role>/AGENT.md`, with a stub in `.claude/agents/`. Skills stay in `skill/`.
+- `governance-create` and `governance-review` have no stub in `.claude/skills/`. Role agents load them by path, so they can't compete with `idea-gate` in `./eval`.
+- `idea-gate` and the Definition gate (Saga 2) continue as planned. Nothing is removed or archived.
+
+---
+
 ## Open Items Carried Forward
 
 These are not yet decided and should be resolved before or during early development:
 
-1. Advisor roles vs. end-user roles — do the six portfolio advisor roles (Project Idea Advisor, Project Brief Advisor, PID Advisor, PSA Advisor, Project Closure Advisor, Project Prioritization Advisor — see `agent-specifications.md`) need distinct system representation from the human end-user roles in `roles-and-personas.md`?
+1. Advisor roles vs. end-user roles — do the six portfolio advisor roles (Project Idea Advisor, Project Brief Advisor, PID Advisor, PSA Advisor, Project Closure Advisor, Project Prioritization Advisor — see `agent-specifications.md`) need distinct system representation from the human end-user roles in `roles-and-personas.md`? *(Proposed answer in DEC-013: no. Agents follow the human roles, and the advisor specifications become criteria that skills use.)*
 2. External stakeholders (clients, vendors, regulatory bodies) — in scope for Release 1.0 or deferred?
 3. Portfolio Manager role necessity — when is this a dedicated position vs. folded into Portfolio Owner/PMO?
 4. Role-based access/permission model — not yet specified.

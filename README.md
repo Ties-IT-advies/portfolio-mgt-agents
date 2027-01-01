@@ -22,6 +22,8 @@ ScripeConnect12's original Dutch-language field documents (RTF/DOCX/PPTX) that t
 portfolio-management-agents/
 ├── README.md                          ← you are here
 ├── CLAUDE.md                          ← guidance for Claude Code when working in this repo
+├── agents/                            ← one folder per organisational role
+├── skill/                             ← skills shared by the agents
 ├── docs/
 │   ├── prd/
 │   │   ├── PRD.md                     ← main product requirements document
@@ -48,15 +50,27 @@ portfolio-management-agents/
     └── Portfolio Health Dashboard Template.md
 ```
 
+## Role Agents
+
+Agents are organised by organisational role (DEC-013). See [`agents/README.md`](agents/README.md) for the roles, how to start one, and where an organisation's own templates go.
+
+| Agent | Start | Location |
+|-------|-------|----------|
+| Project Manager | `claude --agent project-manager` | `agents/project-manager/` |
+
 ## Available Skills
 
-Skills are stored under `skill/`. Each skill has a stub at
+Skills are stored under `skill/`. A skill that should start by itself has a stub at
 `.claude/skills/<name>/SKILL.md` that tells Claude Code where to find the actual
 skill, so Claude Code discovers them automatically when the repo is opened.
 
 | Skill | Trigger | Location |
 |-------|---------|----------|
 | `idea-gate` | Assess a Project Idea `.docx` | `skill/idea-gate/` |
+| `governance-create` | Loaded by a role agent: draft a governance document | `skill/governance-create/` |
+| `governance-review` | Loaded by a role agent: pre-check a draft | `skill/governance-review/` |
+
+The two `governance-*` skills have no stub on purpose. Role agents load them by path, so they don't compete with `idea-gate` (DEC-013).
 
 **Discovery:** `.claude/skills/idea-gate/SKILL.md` is a stub that tells Claude
 Code to load `skill/idea-gate/SKILL.md`. No special setup required on any

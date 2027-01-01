@@ -15,5 +15,6 @@ make it complete in one go.
 | Governance gate | The decision point at the end of each of the six lifecycle phases (Idea → Definition → Design → Realization → Go-Live → Closure) where a Go/No-Go is made. |
 | DEC-XXX | A decision entry's ID in `docs/decisions/DECISION-LOG.md`, e.g. `DEC-001`. "REVISED" after the ID (e.g. `DEC-002 REVISED`) marks a superseding entry — see Entry 2 for the pattern; the original stays in the log for traceability, never deleted. |
 | Advisor agent | One of the six specialized agents (F1–F6) that assesses project documentation at a governance gate and issues a recommendation. Never decides — "advisor" is deliberate, distinguishing it from a decision-maker. |
+| Role agent | An agent that supports one organisational role through the whole lifecycle, such as the Project Manager agent (DEC-013). Lives in `agents/<role>/` and uses the skills in `skill/`. |
 | Meta-agent orchestrator | The single coordinator (F7) that enforces the linear phase sequence and facilitates backward loops. A process coordinator, not a decision-maker — don't read "orchestrator" as implying autonomy over Go/No-Go. |
 | F-number | A functionality item's identifier in `PRD.md` (e.g. `F1`), used in a `Covers:` field to link a test scenario or GitHub issue back to the requirement it realizes. |

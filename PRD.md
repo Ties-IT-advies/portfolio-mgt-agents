@@ -18,6 +18,8 @@ No implementation exists yet. See `ARCHITECTURE.md` once the first structural de
 
 Conceptually: one meta-agent orchestrator enforces the linear phase sequence and hands each phase to its own advisor agent (see F1–F6). The orchestrator coordinates; it does not decide (DEC-002 REVISED).
 
+DEC-013 (proposed) organises agents by role instead of by phase. The advisor specifications F1–F6 then serve as assessment criteria for skills, and each role agent in `agents/` uses the skills that fit its role. The Project Manager agent is the first.
+
 ---
 
 ## Data source(s)
@@ -165,6 +167,7 @@ findings land here too. See *Complexity, technical debt, refactoring* in
 | `docs/decisions/DECISION-LOG.md` | Dated log of product/architecture decisions, options considered, and rationale. Append-only; superseded entries are marked, not deleted. |
 | `docs/decisions/roles-and-personas.md` | The eleven functional human roles across four governance tiers. |
 | `docs/prd/agent-specifications.md` | Full behavioral spec for each of the six advisor agents (F1–F6). |
+| `agents/` | Role agents, one folder per organisational role (DEC-013). |
 | `docs/prd/project-lifecycle-flow.md` | The six-phase governance flow and gate structure (F7). |
 | `docs/diagrams/project_flow_diagram.mermaid` / `.html` | Visual rendering of the lifecycle flow. |
 | `templates/execution-templates.md` | Index linking to the nine primary + two supporting Markdown governance templates, each in its own file (F8). |

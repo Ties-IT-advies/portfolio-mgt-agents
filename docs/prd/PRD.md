@@ -52,6 +52,8 @@ Six specialized advisor agents, each bound to a phase, each producing an assessm
 
 Coordination model: a meta-agent orchestrator enforces the linear sequence, maintains context across phases, and facilitates backward loops — it does not make decisions (DEC-002 REVISED).
 
+Under [DEC-013](../decisions/DECISION-LOG.md#entry-13) (proposed), agents are organised by role and these six specifications become the criteria their skills use. See [`agents/README.md`](../../agents/README.md).
+
 ### 4.3 Human Roles
 
 Eleven roles across four tiers (Portfolio Board, Steering Group, Execution, Supporting). Full detail in [`../decisions/roles-and-personas.md`](../decisions/roles-and-personas.md).
